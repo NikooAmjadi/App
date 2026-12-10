@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+/datasets/
+/data/
+/model_results/
+/App.rar

@@ -1,0 +1,262 @@
+{
+  "gat": {
+    "Full": {
+      "hidden_channels": [
+        32
+      ],
+      "dropout": [
+        0.2
+      ],
+      "learning_rate": [
+        0.001,
+        0.0003
+      ],
+      "weight_decay": [
+        0.0
+      ],
+      "heads": [
+        2
+      ]
+    },
+    "Quick": {
+      "hidden_channels": [
+        32
+      ],
+      "dropout": [
+        0.2
+      ],
+      "learning_rate": [
+        0.001
+      ],
+      "weight_decay": [
+        0.0
+      ],
+      "heads": [
+        2
+      ]
+    }
+  },
+  "gcn": {
+    "Full": {
+      "hidden_channels": [
+        32
+      ],
+      "dropout": [
+        0.2
+      ],
+      "learning_rate": [
+        0.001,
+        0.0003
+      ],
+      "weight_decay": [
+        0.0
+      ]
+    },
+    "Quick": {
+      "hidden_channels": [
+        32
+      ],
+      "dropout": [
+        0.2
+      ],
+      "learning_rate": [
+        0.001
+      ],
+      "weight_decay": [
+        0.0
+      ]
+    }
+  },
+  "knn": {
+    "Full": {
+      "n_neighbors": [
+        3,
+        5,
+        9
+      ],
+      "weights": [
+        "uniform",
+        "distance"
+      ],
+      "p": [
+        2
+      ]
+    },
+    "Quick": {
+      "n_neighbors": [
+        5
+      ],
+      "weights": [
+        "distance"
+      ],
+      "p": [
+        2
+      ]
+    }
+  },
+  "mlp": {
+    "Full": {
+      "hidden_layer_sizes": [
+        [
+          128
+        ],
+        [
+          256,
+          128
+        ],
+        [
+          256,
+          128,
+          64
+        ]
+      ],
+      "alpha": [
+        0.0001,
+        0.001
+      ],
+      "learning_rate_init": [
+        0.001,
+        0.0005
+      ]
+    },
+    "Quick": {
+      "hidden_layer_sizes": [
+        [
+          128
+        ]
+      ],
+      "alpha": [
+        0.0001
+      ],
+      "learning_rate_init": [
+        0.001
+      ]
+    }
+  },
+  "rf": {
+    "Full": {
+      "n_estimators": [
+        300
+      ],
+      "max_depth": [
+        null,
+        12
+      ],
+      "min_samples_leaf": [
+        1,
+        3
+      ],
+      "max_features": [
+        "sqrt"
+      ]
+    },
+    "Quick": {
+      "n_estimators": [
+        300
+      ],
+      "max_depth": [
+        null
+      ],
+      "min_samples_leaf": [
+        1
+      ],
+      "max_features": [
+        "sqrt"
+      ]
+    }
+  },
+  "svm": {
+    "Full": {
+      "C": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "gamma": [
+        "scale",
+        "auto"
+      ]
+    },
+    "Quick": {
+      "C": [
+        1.0
+      ],
+      "gamma": [
+        "scale"
+      ]
+    }
+  },
+  "torch_mlp": {
+    "Full": {
+      "hidden_channels": [
+        64,
+        128
+      ],
+      "dropout": [
+        0.2,
+        0.5
+      ],
+      "learning_rate": [
+        0.001,
+        0.0003
+      ],
+      "weight_decay": [
+        0.0,
+        0.0005
+      ]
+    },
+    "Quick": {
+      "hidden_channels": [
+        128
+      ],
+      "dropout": [
+        0.2
+      ],
+      "learning_rate": [
+        0.001
+      ],
+      "weight_decay": [
+        0.0
+      ]
+    }
+  },
+  "xgboost": {
+    "Full": {
+      "n_estimators": [
+        250,
+        450
+      ],
+      "max_depth": [
+        3,
+        5
+      ],
+      "learning_rate": [
+        0.03,
+        0.08
+      ],
+      "subsample": [
+        0.85
+      ],
+      "colsample_bytree": [
+        0.85
+      ]
+    },
+    "Quick": {
+      "n_estimators": [
+        250
+      ],
+      "max_depth": [
+        3
+      ],
+      "learning_rate": [
+        0.05
+      ],
+      "subsample": [
+        0.85
+      ],
+      "colsample_bytree": [
+        0.85
+      ]
+    }
+  }
+}
