@@ -115,7 +115,6 @@ class ModelConfig:
     graph_visibility_weight_threshold: float = 0.5
     graph_cross_weight_threshold: float = 0.5
     graph_cache_type: str = "binary"
-    graph_add_fusion_edges: bool = True
 
 
 @dataclass(frozen=True)
@@ -323,8 +322,6 @@ class AppConfig:
         cross_threshold = float(self.models.graph_cross_weight_threshold)
         if not math.isfinite(cross_threshold) or cross_threshold < 0:
             raise ExperimentError("models.graph_cross_weight_threshold must be finite and nonnegative")
-        if not isinstance(self.models.graph_add_fusion_edges, bool):
-            raise ExperimentError("models.graph_add_fusion_edges must be True or False")
         for candidate in self.selection.candidates:
             if candidate.model_name in {"gcn", "gat"} and candidate.input_mode != "windowed":
                 raise ExperimentError(

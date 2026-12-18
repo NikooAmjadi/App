@@ -202,5 +202,6 @@ def run_pipeline(config: AppConfig, project_dir: Path) -> Path:
         ),
     )
     output.finalize_checkpoint()
+    output.mark_complete()
     print(f"Complete in {elapsed / 60:.1f} minutes: {output.run_dir}", flush=True)
     return output.run_dir

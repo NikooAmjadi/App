@@ -54,9 +54,8 @@ def _analysis_contract(config: AppConfig) -> dict[str, Any]:
         "aggregation": "Per-trial population mean and population standard deviation",
         "graph_models": (
             "Weighted multilayer visibility graph from the matched app cache: "
-            "BVP/EDA/TEMP signal nodes, cross-modal weights from absolute CCF at the edge lag, "
-            "optional filtering of visibility and "
-            "cross-modal edges, and configurable structural fusion edges."
+            "BVP/EDA/TEMP signal nodes, unit within-layer weights, cross-modal weights "
+            "from 1 plus absolute CCF at the edge lag, and optional filtering of cross-modal edges."
         ),
         "confidence_intervals": (
             "Subject-cluster percentile bootstrap, including the primary score"
@@ -83,6 +82,9 @@ def configuration_hash(config: AppConfig, datasets: list[Dataset]) -> str:
     }
     if any(candidate.model_name in {"gcn", "gat"} for candidate in config.selection.candidates):
         payload["graph_cross_weighting"] = "absolute_ccf_at_edge_lag"
+        if config.models.graph_cache_type == "weighted":
+            payload["graph_cross_weighting"] = "one_plus_absolute_ccf_at_edge_lag"
+            payload["graph_within_layer_weight"] = 1.0
     serialized = json.dumps(payload, sort_keys=True, default=json_default).encode("utf-8")
     return hashlib.sha256(serialized).hexdigest()[:10]
 
@@ -125,9 +127,22 @@ class OutputManager:
             )
             parent = config.paths.output_dir.resolve()
             self.run_dir = parent / safe_token(name)
-            if self.run_dir.exists():
-                raise ExperimentError(f"Run directory already exists: {self.run_dir}")
+            for path in (self.run_dir, self.completed_dir):
+                if path.exists():
+                    raise ExperimentError(f"Run directory already exists: {path}")
             self.run_dir.mkdir(parents=True)
+
+    @property
+    def completed_dir(self) -> Path:
+        return self.run_dir.with_name(f"[C]{self.run_dir.name}")
+
+    def mark_complete(self) -> None:
+        if self.run_dir.name.startswith("[C]"):
+            return
+        destination = self.completed_dir
+        if destination.exists():
+            raise ExperimentError(f"Completed run directory already exists: {destination}")
+        self.run_dir = self.run_dir.rename(destination)
 
     def write_manifest(
         self,

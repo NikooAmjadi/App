@@ -49,13 +49,13 @@ Select **View cached graphs** on the main menu. Choose a dataset, cached window 
 
 ## Prepare and view weighted visibility graphs
 
-Select **Create Weighted VG caches** after preparing the binary caches for the same window and overlap. This creates separate files such as `data/case_wvg_w60_o30.h5` containing unfiltered WHVG and WNVG graphs. Open **View weighted graphs** to inspect saved graphs and apply display thresholds.
+Select **Create Weighted VG caches** after preparing the binary caches for the same window and overlap. This creates separate files such as `data/case_wvg_ccf_plus_one_v2_w60_o30.h5` containing unfiltered WHVG and WNVG graphs. Open **View weighted graphs** to inspect saved graphs and apply display thresholds.
 
-Each weighted graph combines the PPG/BVP, EDA, and SKT/TEMP layers with Cross-HV connections and three Fusion links. Within-layer edges use `1 / (1 + distance)`, with time and amplitude scaled to `[0, 1]`. Each Cross-HV edge uses the absolute cross-correlation at its own lag, based on Eq. (1) of Mitsis et al. (2020). The calculation divides the sum of overlapping sample products by the overlap count and both full-window standard deviations. A constant channel gives zero weight, and the formula can produce weights above 1 at short overlaps. Fusion links have weight 1.
+Each weighted graph contains signal samples in the PPG/BVP, EDA, and SKT/TEMP layers, connected across layers by Cross-HV. All within-layer edges have weight 1. Each Cross-HV edge has weight `1 + abs(CCF)`, where CCF is evaluated at that edge's lag using Eq. (1) of Mitsis et al. (2020). The calculation divides the sum of overlapping sample products by the overlap count and both full-window standard deviations. A constant channel gives a cross-edge weight of 1, and short overlaps can produce weights above 2.
 
 Use **Layers & edges** to inspect the topology or **Weighted adjacency matrix** to inspect weights. The app builds the selected graph in memory from the cache.
 
-Set a visibility threshold from 0 to 1 and a finite nonnegative cross-layer threshold, then select **Apply**. Edges with weight below their threshold appear red in both views. Check **Remove below threshold** to omit those edges from the displayed graph. Temporal and Fusion links are always retained. Both thresholds start at zero.
+Set a finite nonnegative cross-layer threshold, then select **Apply**. Cross-HV edges below the threshold appear red in both views. Check **Remove below threshold** to omit those edges from the displayed graph. The threshold starts at zero.
 
 ## Analyze signal lag
 
@@ -89,11 +89,17 @@ Select **Run model** and choose a feature dataset, model, input mode, representa
 
 The app runs the thesis pipeline on CPU with leave-one-subject-out evaluation and grouped inner grid search. Set **Outer folds** to 0 for all subjects. For aggregated models, the pipeline computes trial means and population standard deviations from the selected windowed CSV. For GCN and GAT, select **Binary** or **Weighted** under **Graph cache** and choose a windowed HVG or NVG representation. Binary runs use the three cached signal layers with unit-weight edges, and weighted runs use the saved multilayer graph. Weighted edge thresholds start at zero.
 
-Choose **all** to evaluate every representation supported by the selected model as a separate candidate on the same folds. This evaluates five representations for tabular models and both HVG and NVG for GCN and GAT.
+Set **CPU threads** before starting each evaluation. The default is four, capped at the logical CPU count. The setting controls PyTorch CPU threads and supported estimators' parallel jobs. Grid candidates and folds run sequentially.
+
+Choose **all** to evaluate every representation supported by the selected model as a separate candidate on the same folds. This evaluates five representations for tabular models and both HVG and NVG for GCN and GAT. In `summary.csv`, `weighted_graph` is True for weighted GNNs, False for binary GNNs, and blank for tabular models.
 
 Open **Analysis options** to set bootstrap repeats, the random seed, and inner CV folds, or enable SHAP, permutation importance, correlations, label distribution, and paired tests. An empty bootstrap field uses the run default. Zero turns bootstrap off. SHAP and feature permutation importance apply to tabular models, and paired tests compare the candidates in an **all** run.
 
 The live log reports progress and the results folder. **Stop run** ends the active evaluation and keeps any files already written. Runs write the summary, held-out subject results, trial predictions, inner search scores, and configuration under `model_results`.
+
+Open **View run statistics** under **Statistics View** to compare saved summaries from the App's `model_results` folder. Filter by dataset, window and overlap, target, task, input mode, model, representation, graph type, and run status. The comparison ranks results within matching evaluation settings. Select a row to see its metrics, saved confidence intervals, fit times, and held-out subject scores. The chart ranks the top ten candidates across all active filters for the selected metric, with separate panels for different primary metrics when necessary.
+
+Choose **Resume unfinished run** from the main menu or the run screen. Select a folder to review its saved grid searches and evaluations, then click **Resume selected run**. The runner restores the original settings and validates the input hashes before reusing checkpoints. A partially completed search may repeat. Completed folders receive a `[C]` prefix and disappear from the list.
 
 ## Project structure
 

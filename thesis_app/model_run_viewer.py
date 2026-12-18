@@ -7,9 +7,11 @@ import tkinter as tk
 from dataclasses import asdict
 from tkinter import ttk
 
-from .model_run import GRAPH_MODELS, GRAPH_REPRESENTATIONS, REPRESENTATIONS, TASKS, RunRequest, available_inputs
+from .model_run import (DEFAULT_THREADS, GRAPH_MODELS, GRAPH_REPRESENTATIONS, MAX_THREADS,
+                        REPRESENTATIONS, TASKS, RunRequest, available_inputs)
 from .model_viewer import CATALOG_PATH
 from .preparation import PROJECT_ROOT, WorkerCancelled, run_worker
+from .unfinished_runs import unfinished_runs
 
 ANALYSIS_NUMBERS = {
     "bootstrap_repeats": ("Bootstrap repeats (blank = auto, 0 = off)", ""),
@@ -48,6 +50,8 @@ class ModelRunViewer(ttk.Frame):
         header.pack(fill="x", pady=(0, 8))
         ttk.Label(header, text="Run model", style="Title.TLabel").pack(side="left")
         ttk.Button(header, text="Main menu", command=back).pack(side="right")
+        self.resume_button = ttk.Button(header, text="Resume unfinished run", command=self.show_unfinished)
+        self.resume_button.pack(side="right", padx=(0, 8))
 
         selectors = ttk.Frame(self)
         selectors.pack(fill="x")
@@ -78,6 +82,11 @@ class ModelRunViewer(ttk.Frame):
         self.quick_button.pack(side="left", padx=(0, 12))
         self.entry(settings, "folds", "Outer folds (0 = all)", "0")
         self.entry(settings, "epochs", "Neural epochs", "25")
+        ttk.Label(settings, text="CPU threads").pack(side="left", padx=(0, 4))
+        threads = ttk.Spinbox(settings, from_=1, to=MAX_THREADS, width=4)
+        threads.set(DEFAULT_THREADS)
+        threads.pack(side="left")
+        self.entries["threads"] = threads
         self.graph_settings = ttk.Frame(self)
         ttk.Label(self.graph_settings, text="Graph cache").pack(side="left", padx=(0, 4))
         self.boxes["graph_cache"] = ttk.Combobox(self.graph_settings, width=12, state="readonly",
@@ -85,7 +94,6 @@ class ModelRunViewer(ttk.Frame):
         self.boxes["graph_cache"].current(0)
         self.boxes["graph_cache"].pack(side="left", padx=(0, 12))
         self.boxes["graph_cache"].bind("<<ComboboxSelected>>", self.graph_cache_changed)
-        self.entry(self.graph_settings, "visibility", "Visibility threshold", "0")
         self.entry(self.graph_settings, "cross", "Cross-layer threshold", "0")
 
         override = ttk.Frame(self)
@@ -158,8 +166,7 @@ class ModelRunViewer(ttk.Frame):
 
     def graph_cache_changed(self, _event=None):
         weighted = self.boxes["graph_cache"].get() == "Weighted"
-        for key in ("visibility", "cross"):
-            self.entries[key].state(["!disabled"] if weighted else ["disabled"])
+        self.entries["cross"].state(["!disabled"] if weighted else ["disabled"])
 
     def show_grid(self):
         mode = "Quick" if self.quick.get() else "Full"
@@ -233,16 +240,105 @@ class ModelRunViewer(ttk.Frame):
         graph = values["model"] in GRAPH_MODELS
         graph_cache_type = values["graph_cache"].lower() if graph else "binary"
         weighted = graph_cache_type == "weighted"
+        try:
+            threads = int(self.entries["threads"].get())
+        except ValueError as error:
+            raise ValueError(f"CPU threads must be a whole number from 1 to {MAX_THREADS}.") from error
         return RunRequest(
             values["input"], values["model"], values["representation"], values["input_mode"], values["task"],
             tuple(values["targets"].split(" + ")), quick=self.quick.get(), overrides=overrides,
             outer_folds=int(self.entries["folds"].get()),
             epochs=int(self.entries["epochs"].get()) if neural else 25,
-            visibility_threshold=float(self.entries["visibility"].get()) if weighted else 0,
             cross_threshold=float(self.entries["cross"].get()) if weighted else 0,
             graph_cache_type=graph_cache_type,
+            threads=threads,
             **self.analysis_request(graph, values["representation"] == "all"),
         )
+
+    def show_unfinished(self):
+        if self.running:
+            return
+        if self.master.running:
+            self.status.set("Wait for the current task to finish before resuming.")
+            return
+        dialog = tk.Toplevel(self)
+        dialog.title("Unfinished model runs")
+        dialog.transient(self.winfo_toplevel())
+        frame = ttk.Frame(dialog, padding=16)
+        frame.pack(fill="both", expand=True)
+        columns = ("Run folder", "Dataset", "Model", "Task", "Representation")
+        table = ttk.Treeview(frame, columns=columns, show="headings", selectmode="browse", height=10)
+        for column, width in zip(columns, (235, 105, 85, 100, 125)):
+            table.heading(column, text=column)
+            table.column(column, width=width, minwidth=60)
+        scroll = ttk.Scrollbar(frame, command=table.yview)
+        table.configure(yscrollcommand=scroll.set)
+        table.grid(row=0, column=0, sticky="nsew")
+        scroll.grid(row=0, column=1, sticky="ns")
+        frame.columnconfigure(0, weight=1)
+        frame.rowconfigure(0, weight=1)
+        runs = {}
+        for folder, request, status in unfinished_runs(PROJECT_ROOT):
+            values = (folder.name, "—", "—", "—", "—")
+            if request:
+                values = (folder.name, request.input_name.split(" · ")[0], request.model,
+                          request.task, request.representation)
+            runs[table.insert("", "end", values=values)] = folder, request, status
+        detail = tk.StringVar(value="Select a run to see its checkpoints." if runs else "No unfinished runs found.")
+        ttk.Label(frame, textvariable=detail, wraplength=620).grid(row=1, column=0, sticky="w", pady=10)
+
+        def selected(_event):
+            selection = table.selection()
+            if not selection:
+                resume.state(["disabled"])
+                return
+            _, request, status = runs[selection[0]]
+            if request:
+                status = f"{request.input_name} · {', '.join(request.targets)}\n{status}"
+            detail.set(status)
+            resume.state(["!disabled"] if request else ["disabled"])
+
+        def resume_selected():
+            if not table.selection() or self.running or self.master.running:
+                return
+            folder, request, _ = runs[table.selection()[0]]
+            if request is None:
+                return
+            dialog.destroy()
+            self.restore_settings(request)
+            self.launch_worker(["--resume", folder.name], f"Resuming {folder.name}…")
+
+        actions = ttk.Frame(frame)
+        actions.grid(row=2, column=0, sticky="e")
+        ttk.Button(actions, text="Cancel", command=dialog.destroy).pack(side="left", padx=8)
+        resume = ttk.Button(actions, text="Resume selected run", command=resume_selected, state="disabled")
+        resume.pack(side="left")
+        table.bind("<<TreeviewSelect>>", selected)
+        table.bind("<Return>", lambda _event: resume_selected())
+        dialog.bind("<Escape>", lambda _event: dialog.destroy())
+        dialog.grab_set()
+        table.focus_set()
+
+    def restore_settings(self, request):
+        self.boxes["model"].set(request.model)
+        self.model_changed()
+        self.boxes["input"].set(request.input_name)
+        self.boxes["targets"].set(" + ".join(request.targets))
+        for key in ("representation", "input_mode", "task"):
+            self.boxes[key].set(getattr(request, key))
+        self.boxes["graph_cache"].set(request.graph_cache_type.title())
+        self.quick.set(request.quick)
+        self.show_grid()
+        if request.overrides:
+            self.overrides.insert(0, json.dumps(request.overrides))
+        for key, value in (("folds", request.outer_folds), ("epochs", request.epochs),
+                           ("threads", request.threads), ("cross", request.cross_threshold)):
+            entry = self.entries[key]
+            entry.state(["!disabled"])
+            entry.delete(0, "end")
+            entry.insert(0, str(value))
+        for key, variable in {**self.analysis_flags, **self.analysis_numbers}.items():
+            variable.set(getattr(request, key))
 
     def start(self):
         if self.running or not self.boxes["input"].get():
@@ -255,14 +351,17 @@ class ModelRunViewer(ttk.Frame):
         except ValueError as error:
             self.status.set(f"Check the run settings. {error}")
             return
+        self.launch_worker(["--request", json.dumps(asdict(request))], "Running model…")
+
+    def launch_worker(self, arguments, message):
         self.running = True
         self.cancel_run.clear()
         self.lock_controls(True)
-        self.status.set("Running model…")
+        self.status.set(message)
         self.log.configure(state="normal")
         self.log.delete("1.0", "end")
         self.log.configure(state="disabled")
-        threading.Thread(target=self.worker, args=(request,), daemon=True).start()
+        threading.Thread(target=self.worker, args=(arguments,), daemon=True).start()
         self.after(80, self.drain_events)
 
     def stop(self):
@@ -274,7 +373,7 @@ class ModelRunViewer(ttk.Frame):
     def lock_controls(self, locked):
         state = ["disabled" if locked else "!disabled"]
         for control in (*self.boxes.values(), *self.entries.values(),
-                        self.run_button, self.analysis_button, self.quick_button, self.overrides):
+                        self.run_button, self.resume_button, self.analysis_button, self.quick_button, self.overrides):
             control.state(state)
         self.stop_button.state(["!disabled" if locked else "disabled"])
         if not locked and self.boxes["model"].get() not in GRAPH_MODELS | {"torch_mlp"}:
@@ -282,9 +381,9 @@ class ModelRunViewer(ttk.Frame):
         if not locked:
             self.graph_cache_changed()
 
-    def worker(self, request):
+    def worker(self, arguments):
         try:
-            run_worker(["-m", "thesis_app.model_run", "--request", json.dumps(asdict(request))],
+            run_worker(["-m", "thesis_app.model_run", *arguments],
                        self.events.put, cwd=PROJECT_ROOT, cancel=self.cancel_run)
         except WorkerCancelled:
             self.events.put(("stopped", "Run stopped. Any partial results remain in the output folder."))

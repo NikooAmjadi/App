@@ -55,6 +55,7 @@ class ThesisApp(ttk.Frame):
         self.lag_viewer = None
         self.lag_pvalue_viewer = None
         self.lag_statistics_viewer = None
+        self.run_statistics_viewer = None
         self.model_viewer = None
         self.model_run_viewer = None
 
@@ -141,10 +142,12 @@ class ThesisApp(ttk.Frame):
             ("Statistics View", (
                 ("menu_lag_statistics", "View lag statistics", self.show_lag_statistics),
                 ("menu_lag_pvalues", "Compare lag p-values", self.show_lag_pvalues),
+                ("menu_run_statistics", "View run statistics", self.show_run_statistics),
             )),
             ("Run Models", (
                 ("menu_models", "View models and search grids", self.show_models),
                 ("menu_run", "Run model", self.show_model_run),
+                ("menu_resume", "Resume unfinished run", lambda: self.show_model_run(resume=True)),
             )),
         )
         for index, (title, actions) in enumerate(sections):
@@ -171,6 +174,8 @@ class ThesisApp(ttk.Frame):
             self.lag_pvalue_viewer.pack_forget()
         if self.lag_statistics_viewer is not None:
             self.lag_statistics_viewer.pack_forget()
+        if self.run_statistics_viewer is not None:
+            self.run_statistics_viewer.pack_forget()
         if self.model_viewer is not None:
             self.model_viewer.pack_forget()
         if self.model_run_viewer is not None:
@@ -257,7 +262,16 @@ class ThesisApp(ttk.Frame):
         self.menu.pack_forget()
         self.model_viewer.pack(fill="both", expand=True)
 
-    def show_model_run(self) -> None:
+    def show_run_statistics(self) -> None:
+        if self.run_statistics_viewer is None:
+            from .run_statistics_viewer import RunStatisticsViewer
+
+            self.run_statistics_viewer = RunStatisticsViewer(self, self.show_menu)
+        self.menu.pack_forget()
+        self.run_statistics_viewer.pack(fill="both", expand=True)
+        self.run_statistics_viewer.refresh()
+
+    def show_model_run(self, *, resume=False) -> None:
         if self.model_run_viewer is None:
             from .model_run_viewer import ModelRunViewer
 
@@ -269,6 +283,8 @@ class ThesisApp(ttk.Frame):
         self.menu.pack_forget()
         self.model_run_viewer.pack(fill="both", expand=True)
         self.model_run_viewer.refresh()
+        if resume:
+            self.model_run_viewer.show_unfinished()
 
     def show_task_page(self, mode: str) -> None:
         if self.running and mode != self.task_mode:

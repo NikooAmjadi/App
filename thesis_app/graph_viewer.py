@@ -21,13 +21,18 @@ from .weighted_graph import DISPLAY_NAMES, MODALITIES, below_threshold_edges
 from .weighted_vg_cache import check_weighted_cache, read_weighted_graph, weighted_cache_path
 
 CHANNELS = {"EDA": "eda", "PPG / BVP": "ppg", "SKT / TEMP": "skt"}
+SIGNAL_PAIRS = {
+    "All": MODALITIES,
+    "PPG - EDA": ("BVP", "EDA"),
+    "PPG - SKT": ("BVP", "TEMP"),
+    "EDA - SKT": ("EDA", "TEMP"),
+}
 GRAPH_SETTINGS = tuple(FeatureSetting(seconds, overlap)
                        for seconds in WINDOW_SECONDS for overlap in OVERLAP_PERCENT)
 EDGE_STYLES = {
     "temporal": ("#286a9e", 0.65),
     "visibility": ("#20826e", 0.26),
     "cross": ("#7a529e", 0.15),
-    "fusion": ("#bd7518", 0.9),
 }
 BELOW_COLOR = "#c72936"
 
@@ -61,6 +66,8 @@ class GraphViewer(ttk.Frame):
         if weighted:
             self.family = self.selector(selectors, "Graph type", 2, 1, 15, self.select_graph)
             self.view = self.selector(selectors, "View", 2, 2, 22, self.draw)
+            self.pair = self.selector(selectors, "Signal pair", 2, 3, 15, self.refresh_filter)
+            self.set_options(self.pair, SIGNAL_PAIRS)
             self.set_options(self.family, ["WHVG", "WNVG"])
             self.set_options(self.view, ["Layers & edges", "Weighted adjacency matrix"])
         else:
@@ -72,18 +79,15 @@ class GraphViewer(ttk.Frame):
             self.set_options(self.view, ["Signal & edges", "Adjacency matrix"])
         self.set_options(self.dataset, [dataset.name for dataset in DATASETS])
         if weighted:
-            self.thresholds = (0.0, 0.0)
+            self.cross_threshold = 0.0
             self.remove_below = tk.BooleanVar(value=False)
             controls = ttk.Frame(self)
             controls.pack(fill="x", pady=(3, 0))
-            self.threshold_inputs = []
-            for label in ("Visibility threshold", "Cross-layer threshold"):
-                ttk.Label(controls, text=label).pack(side="left", padx=(0, 4))
-                entry = ttk.Entry(controls, width=6)
-                entry.insert(0, "0.00")
-                entry.pack(side="left", padx=(0, 8))
-                entry.bind("<Return>", self.apply_thresholds)
-                self.threshold_inputs.append(entry)
+            ttk.Label(controls, text="Cross-layer threshold").pack(side="left", padx=(0, 4))
+            self.cross_threshold_input = ttk.Entry(controls, width=6)
+            self.cross_threshold_input.insert(0, "0.00")
+            self.cross_threshold_input.pack(side="left", padx=(0, 8))
+            self.cross_threshold_input.bind("<Return>", self.apply_thresholds)
             ttk.Button(controls, text="Apply", command=self.apply_thresholds).pack(side="left", padx=(0, 8))
             ttk.Checkbutton(controls, text="Remove below threshold", variable=self.remove_below,
                             command=self.refresh_filter).pack(side="left")
@@ -201,25 +205,30 @@ class GraphViewer(ttk.Frame):
 
     def apply_thresholds(self, _event=None):
         try:
-            visibility, cross = (float(field.get()) for field in self.threshold_inputs)
-            if not 0 <= visibility <= 1 or not math.isfinite(cross) or cross < 0:
+            cross = float(self.cross_threshold_input.get())
+            if not math.isfinite(cross) or cross < 0:
                 raise ValueError
         except ValueError:
-            self.status.set("Use visibility from 0 to 1 and a finite nonnegative cross-layer threshold.")
+            self.status.set("Use a finite nonnegative cross-layer threshold.")
             return
-        self.thresholds = (visibility, cross)
+        self.cross_threshold = cross
         self.refresh_filter()
 
-    def refresh_filter(self):
+    def refresh_filter(self, _event=None):
         if self.graph is None:
             return
-        below = below_threshold_edges(self.graph, *self.thresholds)
+        modalities = SIGNAL_PAIRS[self.pair.get()]
+        selected = self.graph.subgraph(
+            node for node, attributes in self.graph.nodes(data=True)
+            if attributes["modality"] in modalities
+        )
+        below = below_threshold_edges(selected, 0.0, self.cross_threshold)
         removed = self.remove_below.get()
         self.below_threshold = set() if removed else below
-        self.display_graph = self.graph
+        self.display_graph = selected
         if removed and below:
             self.display_graph = nx.subgraph_view(
-                self.graph, filter_edge=lambda left, right: (min(left, right), max(left, right)) not in below,
+                selected, filter_edge=lambda left, right: (min(left, right), max(left, right)) not in below,
             )
         counts = Counter(edge["kind"] for _, _, edge in self.display_graph.edges(data=True))
         intra = counts["temporal"] + counts["visibility"]
@@ -227,7 +236,7 @@ class GraphViewer(ttk.Frame):
         self.status.set(
             f"{self.family.get()}  ·  {len(self.display_graph):,} nodes  ·  "
             f"{self.display_graph.number_of_edges():,} edges  "
-            f"({intra:,} within layers, {counts['cross']:,} cross-layer, {counts['fusion']} fusion)"
+            f"({intra:,} within layers, {counts['cross']:,} cross-layer)"
             f"  ·  {len(below):,} {action}"
         )
         self.draw()
@@ -273,49 +282,53 @@ class GraphViewer(ttk.Frame):
     def draw_weighted(self):
         axes = self.axes
         graph = self.display_graph
+        modalities = SIGNAL_PAIRS[self.pair.get()]
+        nodes = sorted(graph)
+        indices = {node: index for index, node in enumerate(nodes)}
         if self.view.get() == "Weighted adjacency matrix":
             order = len(graph)
             adjacency = np.ma.masked_all((order, order), dtype=float)
             for left, right, edge in graph.edges(data=True):
-                adjacency[left, right] = adjacency[right, left] = edge["weight"]
-            image = axes.imshow(adjacency, origin="lower", interpolation="nearest",
+                i, j = indices[left], indices[right]
+                adjacency[i, j] = adjacency[j, i] = edge["weight"]
+            image = axes.imshow(adjacency, origin="upper", interpolation="nearest",
                                 cmap="viridis", vmin=0, vmax=max(1.0, float(adjacency.max())))
             if self.below_threshold:
                 marked = np.zeros((order, order), dtype=bool)
-                left, right = np.asarray(sorted(self.below_threshold)).T
+                left, right = np.asarray([(indices[left], indices[right])
+                                          for left, right in self.below_threshold]).T
                 marked[left, right] = marked[right, left] = True
-                axes.imshow(np.ma.masked_equal(marked, False), origin="lower", interpolation="nearest",
+                axes.imshow(np.ma.masked_equal(marked, False), origin="upper", interpolation="nearest",
                             cmap=ListedColormap([BELOW_COLOR]), vmin=0, vmax=1)
-            points = (order - 1) // 3
-            ticks = [index * points + (points - 1) / 2 for index in range(3)]
-            labels = [DISPLAY_NAMES[name] for name in MODALITIES]
-            axes.set_xticks([*ticks, order - 1], [*labels, "Fusion"], rotation=20)
-            axes.set_yticks([*ticks, order - 1], [*labels, "Fusion"])
+            points = order // len(modalities)
+            ticks = [index * points + (points - 1) / 2 for index in range(len(modalities))]
+            labels = [DISPLAY_NAMES[name] for name in modalities]
+            axes.set_xticks(ticks, labels, rotation=20)
+            axes.set_yticks(ticks, labels)
             self.colorbar = axes.figure.colorbar(image, ax=axes, label="Edge weight")
             return
 
-        layers = {name: index for index, name in enumerate((*MODALITIES, "FUSION"))}
+        layers = {name: len(modalities) - 1 - index for index, name in enumerate(modalities)}
         positions = np.empty((len(graph), 2))
         for node, attributes in graph.nodes(data=True):
-            positions[node] = (attributes["time_seconds"],
+            positions[indices[node]] = (attributes["time_seconds"],
                                layers[attributes["modality"]] + 0.56 * (attributes["scaled_value"] - 0.5))
         segments = {kind: [] for kind in EDGE_STYLES}
         marked_segments = []
         for left, right, edge in graph.edges(data=True):
-            segment = positions[[left, right]]
+            segment = positions[[indices[left], indices[right]]]
             if (min(left, right), max(left, right)) in self.below_threshold:
                 marked_segments.append(segment)
             else:
                 segments[edge["kind"]].append(segment)
         for kind, (color, alpha) in EDGE_STYLES.items():
             axes.add_collection(LineCollection(segments[kind], colors=color, alpha=alpha,
-                                               linewidths=1.4 if kind == "fusion" else 0.65))
+                                               linewidths=0.65))
         legend = [Line2D([], [], color=color, label=kind.title()) for kind, (color, _) in EDGE_STYLES.items()]
         if marked_segments:
             axes.add_collection(LineCollection(marked_segments, colors=BELOW_COLOR, alpha=0.65, linewidths=0.9))
             legend.append(Line2D([], [], color=BELOW_COLOR, label="Below threshold"))
-        axes.scatter(*positions[:-1].T, s=4, color="#17394c", zorder=3)
-        axes.scatter(*positions[-1], s=38, color=EDGE_STYLES["fusion"][0], zorder=4)
+        axes.scatter(*positions.T, s=4, color="#17394c", zorder=3)
         axes.set_yticks(list(layers.values()), [DISPLAY_NAMES[name] for name in layers])
-        axes.set(xlabel="Elapsed trial time (s)", ylim=(-0.42, 3.42))
+        axes.set(xlabel="Elapsed trial time (s)", ylim=(-0.42, len(layers) - 0.58))
         axes.legend(handles=legend, loc="upper right", ncol=len(legend), fontsize="small")

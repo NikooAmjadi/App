@@ -10,19 +10,25 @@ import numpy as np
 from .preparation import DATASETS, publish_output
 from .vg_cache import (FAMILIES, GRAPH_RATE, MODALITIES, WINDOW_DTYPE, append_rows, cache_metadata,
                        cache_path, check_cache, read_binary_layers, source_metadata)
-from .weighted_graph import add_fusion_node, add_signal_nodes, build_multilayer_graph
+from .weighted_graph import add_signal_nodes, build_multilayer_graph
 
-EDGE_KINDS = ("temporal", "visibility", "cross", "fusion")
+WEIGHTED_CACHE_VERSION = 2
+EDGE_KINDS = ("temporal", "visibility", "cross")
 EDGE_DTYPE = np.dtype([("left", "<i4"), ("right", "<i4"), ("weight", "<f8"), ("kind", "u1")])
 
 
 def weighted_cache_path(dataset, root, setting):
     base = cache_path(dataset, root, setting)
-    return base.with_name(base.name.replace("_vg_", "_wvg_"))
+    return base.with_name(base.name.replace("_vg_", f"_wvg_ccf_plus_one_v{WEIGHTED_CACHE_VERSION}_"))
 
 
 def metadata(dataset, setting):
-    return {**cache_metadata(dataset, setting), "schema_name": "thesis_weighted_visibility_graphs"}
+    return {
+        **cache_metadata(dataset, setting),
+        "schema_name": "thesis_weighted_visibility_graphs",
+        "schema_version": WEIGHTED_CACHE_VERSION,
+        "cross_weighting": "one_plus_absolute_ccf_at_edge_lag",
+    }
 
 
 def check_weighted_cache(path, dataset, source, setting):
@@ -50,6 +56,8 @@ def check_weighted_cache(path, dataset, source, setting):
 
 def read_weighted_graph(path, row, family):
     with h5py.File(path, "r") as cache:
+        if cache.attrs.get("schema_version") != WEIGHTED_CACHE_VERSION:
+            raise ValueError("Create an updated cache with Create Weighted VG caches.")
         start_sec = float(cache["windows"][row]["start_sec"])
         nodes = {channel: cache[f"nodes/{channel}"][row] for channel in MODALITIES}
         start, stop = cache[f"{family}/edge_offsets"][row:row + 2]
@@ -57,14 +65,13 @@ def read_weighted_graph(path, row, family):
     graph = nx.Graph(name=f"Three-layer W{family.upper()}", family=f"w{family}", topology_family=family,
                      layer_count=3, graph_rate_hz=GRAPH_RATE, source_cache=Path(path).name, window_row=row)
     add_signal_nodes(graph, nodes, start_sec)
-    add_fusion_node(graph, len(nodes["ppg"]), start_sec)
     if (any(not np.isfinite(values).all() for values in nodes.values())
             or not np.isfinite(edges["weight"]).all() or np.any(edges["weight"] < 0)
             or np.any(edges["kind"] >= len(EDGE_KINDS)) or np.any(edges["left"] < 0)
             or np.any(edges["right"] < 0) or np.any(edges["left"] >= len(graph))
             or np.any(edges["right"] >= len(graph))):
         raise ValueError("The weighted graph contains invalid node or edge data.")
-    graph.add_edges_from((int(left), int(right), {"weight": float(weight), "kind": EDGE_KINDS[kind]})
+    graph.add_edges_from((int(left), int(right), {"kind": EDGE_KINDS[kind], "weight": float(weight)})
                          for left, right, weight, kind in edges)
     return graph
 

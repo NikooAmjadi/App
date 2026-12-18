@@ -946,6 +946,10 @@ def run_nested_target(
                 "input_mode": candidate.spec.input_mode,
                 "representation": candidate.spec.representation,
                 "model": candidate.spec.model_name,
+                "weighted_graph": (
+                    config.models.graph_cache_type == "weighted"
+                    if candidate.spec.model_name in GRAPH_MODELS else None
+                ),
                 "evaluation_unit": config.selection.evaluation_unit,
                 "total_candidate_count": len(candidate_specs),
                 "common_trial_count": len(common_trials),

@@ -9,7 +9,7 @@ from sklearn.base import BaseEstimator
 
 from thesis_app.model_graph_input import graph_window_rows
 from thesis_app.vg_cache import read_binary_layers
-from thesis_app.weighted_graph import below_threshold_edges, build_multilayer_graph
+from thesis_app.weighted_graph import MODALITIES, below_threshold_edges, build_multilayer_graph
 from thesis_app.weighted_vg_cache import read_weighted_graph
 
 from ..errors import ExperimentError
@@ -42,7 +42,6 @@ def _reference_graph_arrays(
     family: str,
     visibility_weight_threshold: float,
     cross_weight_threshold: float,
-    add_fusion_edges: bool,
     graph_cache_type: str = "binary",
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Convert the selected cached graph into the estimator's tensor contract."""
@@ -53,8 +52,6 @@ def _reference_graph_arrays(
     if graph_cache_type == "weighted":
         graph = read_weighted_graph(cache, row, family)
         graph.remove_edges_from(below_threshold_edges(graph, visibility_weight_threshold, cross_weight_threshold))
-        if not add_fusion_edges:
-            graph.remove_node(len(graph) - 1)
     else:
         with h5py.File(cache, "r") as file:
             graph = build_multilayer_graph(read_binary_layers(file, row, family), family, 0.0, weighted=False)
@@ -62,14 +59,12 @@ def _reference_graph_arrays(
     times = [attributes["time_seconds"] for _, attributes in graph.nodes(data=True)]
     origin = min(times)
     duration = max(max(times) - origin, 1.0)
-    modality_order = ("BVP", "EDA", "TEMP", "FUSION")
     ordered_nodes = sorted(graph)
     nodes = [
         [
             graph.nodes[node]["scaled_value"],
             (graph.nodes[node]["time_seconds"] - origin) / duration,
-            *(float(graph.nodes[node]["modality"] == name) for name in modality_order),
-            float(bool(graph.nodes[node].get("virtual", False))),
+            *(float(graph.nodes[node]["modality"] == name) for name in MODALITIES),
         ]
         for node in ordered_nodes
     ]
@@ -112,7 +107,6 @@ class GraphEstimator(BaseEstimator):
         random_state: int = 42,
         visibility_weight_threshold: float = 0.5,
         cross_weight_threshold: float = 0.5,
-        add_fusion_edges: bool = True,
         graph_cache_type: str = "binary",
     ):
         self.model_name = model_name
@@ -137,7 +131,6 @@ class GraphEstimator(BaseEstimator):
         self.random_state = random_state
         self.visibility_weight_threshold = visibility_weight_threshold
         self.cross_weight_threshold = cross_weight_threshold
-        self.add_fusion_edges = add_fusion_edges
         self.graph_cache_type = graph_cache_type
 
     @staticmethod
@@ -180,7 +173,6 @@ class GraphEstimator(BaseEstimator):
                 family,
                 float(self.visibility_weight_threshold),
                 float(self.cross_weight_threshold),
-                bool(self.add_fusion_edges),
                 self.graph_cache_type,
             )
             kwargs: dict[str, Any] = {
@@ -423,8 +415,8 @@ def graph_node_groups(
 ) -> tuple[tuple[int, ...], ...]:
     """Align HC/NVG/HVG descriptors into one node per physiological signal.
 
-    Slots are keyed by both feature family and descriptor name, so fusion
-    representations remain unambiguous. Missing slots are represented by -1;
+    Slots are keyed by both feature family and descriptor name, so combined
+    feature representations remain unambiguous. Missing slots are represented by -1;
     GraphEstimator supplies zero plus an explicit presence mask for them.
     """
     if not node_tokens:

@@ -12,7 +12,7 @@ from .vg_cache import FAMILIES, GRAPH_RATE, read_cached_graph
 # Node order matches the Source multilayer builder.
 MODALITIES = ("BVP", "EDA", "TEMP")
 CACHE_CHANNELS = {"BVP": "ppg", "EDA": "eda", "TEMP": "skt"}
-DISPLAY_NAMES = {"BVP": "PPG / BVP", "EDA": "EDA", "TEMP": "SKT / TEMP", "FUSION": "Fusion"}
+DISPLAY_NAMES = {"BVP": "PPG / BVP", "EDA": "EDA", "TEMP": "SKT / TEMP"}
 EPSILON = np.finfo(float).eps
 
 
@@ -33,24 +33,6 @@ def _minmax(values: np.ndarray) -> np.ndarray:
     if span <= EPSILON:
         return np.zeros_like(values)
     return (values - float(np.min(values))) / span
-
-
-def _euclidean_weight(
-    left_index: int,
-    right_index: int,
-    left_value: float,
-    right_value: float,
-    point_count: int,
-) -> tuple[float, float]:
-    """Return normalized Euclidean distance and its bounded similarity.
-
-    Time and amplitude are both mapped to [0, 1].  The stored edge weight is
-    1 / (1 + distance), so a larger weight means a closer/stronger link.
-    """
-    time_distance = abs(right_index - left_index) / max(point_count - 1, 1)
-    amplitude_distance = abs(float(right_value) - float(left_value))
-    distance = math.hypot(time_distance, amplitude_distance)
-    return float(distance), float(1.0 / (1.0 + distance))
 
 
 def _node_id(modality: str, local_index: int, point_count: int) -> int:
@@ -116,14 +98,6 @@ def add_signal_nodes(graph, signals, start_sec):
                            value=float(value), scaled_value=float(scaled))
 
 
-def add_fusion_node(graph, point_count, start_sec):
-    midpoint = point_count // 2
-    fusion = 3 * point_count
-    graph.add_node(fusion, modality="FUSION", modality_label=DISPLAY_NAMES["FUSION"], local_index=-1,
-                   time_seconds=start_sec + midpoint / GRAPH_RATE, value=0.0, scaled_value=0.5, virtual=True)
-    return fusion
-
-
 def build_multilayer_graph(layers, family, start_sec, *, weighted):
     cached = {name: layers[channel] for name, channel in CACHE_CHANNELS.items()}
     point_count = len(cached["BVP"][0])
@@ -147,14 +121,10 @@ def build_multilayer_graph(layers, family, start_sec, *, weighted):
         for left, right in edges:
             earlier, later = sorted((int(left), int(right)))
             lag = later - earlier
-            distance, weight = _euclidean_weight(
-                earlier, later, scaled[name][earlier], scaled[name][later], point_count,
-            )
             graph.add_edge(
                 _node_id(name, earlier, point_count), _node_id(name, later, point_count),
                 kind="temporal" if lag == 1 else "visibility", family=f"w{family}",
-                topology_family=family, euclidean_distance=distance, geometric_similarity=weight,
-                weight=weight, lag_points=lag, lag_seconds=lag / GRAPH_RATE,
+                topology_family=family, weight=1.0, lag_points=lag, lag_seconds=lag / GRAPH_RATE,
             )
 
     for left, right in combinations(MODALITIES, 2):
@@ -169,17 +139,10 @@ def build_multilayer_graph(layers, family, start_sec, *, weighted):
                 kind="cross", family="weighted_cross_hv", modality_pair=f"{left}-{right}",
                 source_modality=source, target_modality=target,
                 margin=None if math.isinf(margin) else margin, adjacent_cross=lag == 1,
-                cross_correlation=correlation, weight=abs(correlation),
+                cross_correlation=correlation, weight=1.0 + abs(correlation),
                 lag_points=lag, lag_seconds=lag / GRAPH_RATE,
             )
 
-    midpoint = point_count // 2
-    fusion = add_fusion_node(graph, point_count, start_sec)
-    for name in MODALITIES:
-        graph.add_edge(
-            fusion, _node_id(name, midpoint, point_count), kind="fusion", family="structural",
-            weight=1.0, euclidean_distance=0.0, geometric_similarity=1.0, lag_points=0, lag_seconds=0.0,
-        )
     return graph
 
 

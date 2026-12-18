@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -10,6 +11,8 @@ from .features import OVERLAP_PERCENT, WINDOW_SECONDS, FeatureSetting, validate_
 from .preparation import DATASETS, PROJECT_ROOT
 
 GRAPH_MODELS = {"gcn", "gat"}
+MAX_THREADS = os.cpu_count() or 1
+DEFAULT_THREADS = min(4, MAX_THREADS)
 REPRESENTATIONS = ("hc", "nvg", "hvg", "hc+nvg", "hc+hvg")
 GRAPH_REPRESENTATIONS = ("hvg", "nvg")
 TASKS = ("regression", "binary", "ternary", "multiclass")
@@ -55,6 +58,11 @@ class RunRequest:
     save_window_predictions: bool = False
     save_split_assignments: bool = False
     graph_cache_type: str = "binary"
+    threads: int = DEFAULT_THREADS
+
+    def __post_init__(self):
+        if type(self.threads) is not int or not 1 <= self.threads <= MAX_THREADS:
+            raise ValueError(f"CPU threads must be a whole number from 1 to {MAX_THREADS}.")
 
 
 def resolve_grid(default_grid: dict, overrides: dict) -> dict:
@@ -74,7 +82,7 @@ def resolve_grid(default_grid: dict, overrides: dict) -> dict:
     return grid
 
 
-def run_model(request: RunRequest, root: Path = PROJECT_ROOT) -> Path:
+def run_model(request: RunRequest, root: Path = PROJECT_ROOT, *, resume_from: Path | None = None) -> Path:
     from thesis_ml.config_types import (
         AnalysisConfig, AppConfig, CandidateConfig, DataConfig, EvaluationConfig, ModelConfig,
         NestedSelectionConfig, OutputConfig, PathsConfig, PermutationImportanceConfig, ShapConfig, TaskConfig,
@@ -120,7 +128,8 @@ def run_model(request: RunRequest, root: Path = PROJECT_ROOT) -> Path:
         for representation in representations
     )
     config = AppConfig(
-        paths=PathsConfig(input_files=(path,), input_globs=(), output_dir=root / "model_results"),
+        paths=PathsConfig(input_files=(path,), input_globs=(), output_dir=root / "model_results",
+                          resume_from=resume_from),
         data=DataConfig(input_modes=(request.input_mode,)),
         task=resolve_task_config_for_inputs(TaskConfig(kind=request.task, targets=tuple(request.targets)), [path]),
         models=ModelConfig(enabled=(request.model,), representations=representations,
@@ -130,7 +139,7 @@ def run_model(request: RunRequest, root: Path = PROJECT_ROOT) -> Path:
                            graph_cross_weight_threshold=request.cross_threshold),
         evaluation=EvaluationConfig(quick=request.quick, max_outer_folds=request.outer_folds,
                                     bootstrap_repeats=repeats, seed=request.seed, inner_splits=request.inner_splits,
-                                    n_jobs=4),
+                                    n_jobs=request.threads),
         selection=NestedSelectionConfig(candidates=candidates),
         analyses=AnalysisConfig(
             shap=ShapConfig(enabled=request.shap, models=(request.model,),
@@ -166,6 +175,7 @@ def run_model(request: RunRequest, root: Path = PROJECT_ROOT) -> Path:
         dataset_key = path.name.split("_", 1)[0]
         cache, _ = graph_window_rows(str(path.resolve()), dataset_key, request.graph_cache_type)
         print(f"Graph cache: {cache.name}", flush=True)
+    print(f"CPU threads: {request.threads}", flush=True)
     print(f"Parameter grid: {grid}", flush=True)
     print(f"Representations: {', '.join(representations)} · bootstrap repeats: {repeats}", flush=True)
     print(f"Input feature CSV: {path.name}", flush=True)
@@ -176,10 +186,18 @@ def run_model(request: RunRequest, root: Path = PROJECT_ROOT) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--request", required=True, help="JSON model run settings")
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--request", help="JSON model run settings")
+    action.add_argument("--resume", help="Unfinished run folder name")
     args = parser.parse_args()
     try:
-        run_model(RunRequest(**json.loads(args.request)))
+        if args.resume:
+            from .unfinished_runs import saved_request
+
+            folder = PROJECT_ROOT / "model_results" / args.resume
+            run_model(saved_request(folder, PROJECT_ROOT), resume_from=folder)
+        else:
+            run_model(RunRequest(**json.loads(args.request)))
     except Exception as error:
         print(f"ERROR: {error}", file=sys.stderr, flush=True)
         return 2

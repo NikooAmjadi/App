@@ -91,7 +91,6 @@ def build_model(
             visibility_weight_threshold=config.models.graph_visibility_weight_threshold,
             cross_weight_threshold=config.models.graph_cross_weight_threshold,
             graph_cache_type=config.models.graph_cache_type,
-            add_fusion_edges=config.models.graph_add_fusion_edges,
         )
         grid = {
             "hidden_channels": [32],
