@@ -19,10 +19,12 @@ DEEP_MODELS = {"torch_mlp"}
 GRAPH_MODELS = {"gcn", "gat"}
 
 
+# نام مدل‌های قابل استفاده را برمی‌گرداند.
 def available_models() -> tuple[str, ...]:
     return tuple(sorted(SKLEARN_MODELS | DEEP_MODELS | GRAPH_MODELS))
 
 
+# مراحل پیش‌پردازش و مدل را در یک پایپ‌لاین قرار می‌دهد.
 def _preprocessing_pipeline(estimator: object) -> Pipeline:
     return Pipeline(
         [
@@ -33,6 +35,7 @@ def _preprocessing_pipeline(estimator: object) -> Pipeline:
     )
 
 
+# مدل و فضای پارامترهای آن را از تنظیمات می‌سازد.
 def build_model(
     name: str,
     task: TaskDefinition,

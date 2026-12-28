@@ -207,6 +207,7 @@ class AppConfig:
     analyses: AnalysisConfig = field(default_factory=AnalysisConfig)
     output: OutputConfig = field(default_factory=OutputConfig)
 
+    # درستی و سازگاری تنظیمات آزمایش را بررسی می‌کند.
     def validate(self) -> None:
         if not self.schema.dataset_id.strip():
             raise ExperimentError("schema.dataset_id cannot be empty")

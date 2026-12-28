@@ -64,6 +64,7 @@ TASK_PRESET_SETS: dict[str, dict[str, TaskPreset]] = {
 }
 
 
+# الگوی تعریف برچسب‌ها را برای نوع مسئله پیدا می‌کند.
 def get_task_preset(preset_set: str, kind: str) -> TaskPreset:
     """Return the declared preset or fail before any experiment is run."""
 

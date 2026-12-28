@@ -76,7 +76,7 @@ def iter_lag_rows(root, settings, progress):
 
 
 # The export is a flat, typed worksheet. Package it with the Python standard
-# library so the desktop app can save it without Excel or the Codex runtime.
+# library so the desktop app can save it without Excel.
 SHEET_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 OFFICE_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 PACKAGE_REL = "http://schemas.openxmlformats.org/package/2006/relationships"

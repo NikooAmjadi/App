@@ -24,6 +24,7 @@ from ..tasks import create_task, resolve_task_config_for_inputs
 from ..utils import atomic_write_csv, atomic_write_json, set_global_seed, sha256_file
 
 
+# مراحل آماده‌سازی داده، ارزیابی و ذخیره گزارش‌های اجرا را هماهنگ می‌کند.
 def run_pipeline(config: AppConfig, project_dir: Path) -> Path:
     input_paths = resolve_input_paths(config, project_dir)
     resolved_task = resolve_task_config_for_inputs(config.task, input_paths)

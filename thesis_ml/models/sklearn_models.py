@@ -23,9 +23,11 @@ from .base import ModelBundle, prefixed_grid
 class BalancedFitClassifier(ClassifierMixin, BaseEstimator):
     """Cloneable wrapper that applies balanced sample weights on every fit."""
 
+    # طبقه‌بند پایه را نگه می‌دارد.
     def __init__(self, estimator: Any):
         self.estimator = estimator
 
+    # طبقه‌بند را با وزن‌دهی متعادل کلاس‌ها آموزش می‌دهد.
     def fit(self, X: Any, y: Any, **kwargs: Any) -> "BalancedFitClassifier":
         self.estimator_ = clone(self.estimator)
         labels = np.asarray(y)
@@ -34,16 +36,20 @@ class BalancedFitClassifier(ClassifierMixin, BaseEstimator):
         self.classes_ = self.estimator_.classes_
         return self
 
+    # برچسب نمونه‌ها را پیش‌بینی می‌کند.
     def predict(self, X: Any) -> np.ndarray:
         return self.estimator_.predict(X)
 
+    # احتمال کلاس‌ها را از طبقه‌بند می‌گیرد.
     def predict_proba(self, X: Any) -> np.ndarray:
         return self.estimator_.predict_proba(X)
 
+    # امتیاز تصمیم طبقه‌بند را برمی‌گرداند.
     def decision_function(self, X: Any) -> np.ndarray:
         return self.estimator_.decision_function(X)
 
 
+# مدل را با مراحل پیش‌پردازش ترکیب می‌کند.
 def _pipeline(classifier: Any, scale: bool = True) -> Pipeline:
     return Pipeline(
         [
@@ -55,6 +61,7 @@ def _pipeline(classifier: Any, scale: bool = True) -> Pipeline:
     )
 
 
+# مدل scikit-learn و پارامترهای آن را می‌سازد.
 def build_sklearn_model(
     name: str, task: TaskDefinition, config: AppConfig, seed: int
 ) -> ModelBundle:

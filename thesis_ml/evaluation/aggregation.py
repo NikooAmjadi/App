@@ -11,6 +11,7 @@ from ..errors import ExperimentError
 from ..tasks import TaskDefinition
 
 
+# پیش‌بینی‌های نمونه‌ها را در سطح هر آزمون تجمیع می‌کند.
 def aggregate_predictions_to_trial(
     frame: pd.DataFrame,
     y_true: np.ndarray,
@@ -78,6 +79,7 @@ def aggregate_predictions_to_trial(
     return pd.DataFrame(output)
 
 
+# امتیاز اصلی را با در نظر گرفتن سهم برابر افراد محاسبه می‌کند.
 def subject_macro_primary_score(
     predictions: pd.DataFrame, task: TaskDefinition
 ) -> tuple[float, int, int]:

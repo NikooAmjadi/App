@@ -8,6 +8,7 @@ from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin
 from ..errors import ExperimentError
 
 
+# ابزارهای لازم از PyTorch را بارگذاری می‌کند.
 def _torch() -> tuple[Any, Any, Any]:
     try:
         import torch
@@ -21,6 +22,7 @@ def _torch() -> tuple[Any, Any, Any]:
 class TorchDenseEstimator(BaseEstimator):
     """Small sklearn-compatible PyTorch MLP for classification or regression."""
 
+    # تنظیمات شبکه عصبی متراکم را نگه می‌دارد.
     def __init__(
         self,
         task_kind: str = "binary",
@@ -45,6 +47,7 @@ class TorchDenseEstimator(BaseEstimator):
         self.device = device
         self.random_state = random_state
 
+    # شبکه عصبی را با داده‌های آموزشی آموزش می‌دهد.
     def fit(self, X: Any, y: Any) -> "TorchDenseEstimator":
         torch, nn, Adam = _torch()
         torch.manual_seed(self.random_state)
@@ -88,6 +91,7 @@ class TorchDenseEstimator(BaseEstimator):
         self.device_ = device
         return self
 
+    # خروجی خام شبکه را برای داده ورودی محاسبه می‌کند.
     def _raw(self, X: Any) -> np.ndarray:
         torch, _, _ = _torch()
         self.model_.eval()
@@ -95,10 +99,12 @@ class TorchDenseEstimator(BaseEstimator):
             values = torch.tensor(np.asarray(X, dtype=np.float32), device=self.device_)
             return self.model_(values).cpu().numpy()
 
+    # پیش‌بینی نهایی شبکه را برمی‌گرداند.
     def predict(self, X: Any) -> np.ndarray:
         raw = self._raw(X)
         return raw.reshape(-1) if self.task_kind == "regression" else raw.argmax(axis=1)
 
+    # احتمال کلاس‌ها را از خروجی شبکه محاسبه می‌کند.
     def predict_proba(self, X: Any) -> np.ndarray:
         if self.task_kind == "regression":
             raise AttributeError("Regression models do not expose predict_proba")

@@ -14,6 +14,7 @@ from ..utils import safe_token, sha256_file
 from .registry import register_dataset_adapter, resolve_dataset_adapter
 
 
+# مسیر فایل‌های ورودی را از تنظیمات پیدا و وجود آن‌ها را بررسی می‌کند.
 def resolve_input_paths(config: AppConfig, project_dir: Path) -> list[Path]:
     paths: list[Path] = []
     for configured in config.paths.input_files:
@@ -35,11 +36,13 @@ def resolve_input_paths(config: AppConfig, project_dir: Path) -> list[Path]:
     return unique
 
 
+# با ترکیب ستون‌های مشخص‌شده، شناسه هر آزمون را می‌سازد.
 def _trial_ids(table: pd.DataFrame, columns: tuple[str, ...]) -> pd.Series:
     values = table.loc[:, list(columns)].astype(str)
     return values.agg("|".join, axis=1)
 
 
+# اطلاعات فایل همراه را با CSV تطبیق می‌دهد و هش آن را برمی‌گرداند.
 def _validate_manifest(path: Path, table: pd.DataFrame) -> tuple[Path | None, str | None]:
     manifest_path = path.with_suffix(".manifest.json")
     if not manifest_path.is_file():
@@ -58,6 +61,7 @@ def _validate_manifest(path: Path, table: pd.DataFrame) -> tuple[Path | None, st
     return manifest_path, sha256_file(manifest_path)
 
 
+# داده‌های CSV را می‌خواند، اعتبارسنجی می‌کند و در قالب Dataset برمی‌گرداند.
 def load_csv_dataset(path: Path, config: AppConfig) -> Dataset:
     schema = config.schema
     table = pd.read_csv(path, low_memory=False)
@@ -168,6 +172,7 @@ def load_csv_dataset(path: Path, config: AppConfig) -> Dataset:
 register_dataset_adapter("generic_csv", load_csv_dataset)
 
 
+# همه فایل‌های ورودی را با روش بارگذاری انتخاب‌شده می‌خواند.
 def load_datasets(config: AppConfig, project_dir: Path) -> list[Dataset]:
     loader = resolve_dataset_adapter(config.schema.adapter)
     datasets = [loader(path, config) for path in resolve_input_paths(config, project_dir)]
@@ -177,6 +182,7 @@ def load_datasets(config: AppConfig, project_dir: Path) -> list[Dataset]:
     return datasets
 
 
+# شرکت‌کنندگان را بر اساس حداقل تعداد آزمون‌ها فیلتر و نتیجه را ثبت می‌کند.
 def _apply_subject_policy(datasets: list[Dataset], config: AppConfig) -> list[dict[str, Any]]:
     subject_column = config.schema.subject_column
     minimum = config.data.min_trials_per_subject
@@ -209,6 +215,7 @@ def _apply_subject_policy(datasets: list[Dataset], config: AppConfig) -> list[di
     return rows
 
 
+# برچسب آزمون‌های مشترک را بررسی و در صورت نیاز داده‌ها را فیلتر می‌کند.
 def _apply_trial_policy(datasets: list[Dataset], config: AppConfig) -> list[dict[str, Any]]:
     trial_sets = [set(dataset.table["trial_id"]) for dataset in datasets]
     common = set.intersection(*trial_sets)
@@ -253,6 +260,7 @@ def _apply_trial_policy(datasets: list[Dataset], config: AppConfig) -> list[dict
     return rows
 
 
+# داده‌ها را بارگذاری می‌کند و فیلترها و آمار نهایی را آماده می‌کند.
 def prepare_datasets(
     config: AppConfig, project_dir: Path
 ) -> tuple[list[Dataset], list[dict[str, Any]], list[dict[str, Any]]]:

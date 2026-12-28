@@ -48,6 +48,7 @@ class CandidateChoice:
     inner_fit_seconds: float = 0.0
 
 
+# ورودی مدل را از ویژگی‌ها یا شناسه نمونه‌های گرافی آماده می‌کند.
 def _candidate_X(candidate: PreparedCandidate) -> pd.DataFrame:
     if candidate.spec.model_name in GRAPH_MODELS:
         if candidate.spec.input_mode != "windowed":
@@ -56,6 +57,7 @@ def _candidate_X(candidate: PreparedCandidate) -> pd.DataFrame:
     return candidate.frame[candidate.features].astype(float)
 
 
+# ترکیب‌های مدل و ورودی را از تنظیمات گسترش می‌دهد.
 def expand_candidate_specs(
     datasets: list[Dataset], config: AppConfig
 ) -> list[CandidateSpec]:
@@ -104,6 +106,7 @@ def expand_candidate_specs(
     return specs
 
 
+# جدول نامزدها را می‌سازد و آزمون‌های مشترک را نگه می‌دارد.
 def _prepare_candidates(
     specs: list[CandidateSpec],
     target_name: str,
@@ -154,6 +157,7 @@ def _prepare_candidates(
     return prepared, common_trials
 
 
+# مدل نامزد را با پارامترهای مشخص روی داده آموزش برازش می‌دهد.
 def _fit_candidate(
     candidate: PreparedCandidate,
     task: TaskDefinition,
@@ -187,6 +191,7 @@ def _fit_candidate(
     return estimator, bundle
 
 
+# پیش‌بینی نمونه‌ها و نتایج تجمیعی آزمون‌ها را تولید می‌کند.
 def _predict_candidate(
     estimator: Any,
     candidate: PreparedCandidate,
@@ -231,6 +236,7 @@ def _predict_candidate(
     return trials, samples, y, score_array
 
 
+# امتیازهای آزمون را به آرایه مناسب ارزیابی تبدیل می‌کند.
 def _trial_score_matrix(
     predictions: pd.DataFrame, task: TaskDefinition
 ) -> np.ndarray | None:
@@ -248,6 +254,7 @@ def _trial_score_matrix(
     return None
 
 
+# شناسه‌ای ثابت برای تقسیم‌بندی افراد می‌سازد.
 def _split_fingerprint(folds: list[Any]) -> str:
     payload = [
         {
@@ -259,6 +266,7 @@ def _split_fingerprint(folds: list[Any]) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()[:12]
 
 
+# ترکیب‌های پارامترهای قابل بررسی مدل را آماده می‌کند.
 def _candidate_parameter_grid(
     candidate: PreparedCandidate,
     task: TaskDefinition,
@@ -278,6 +286,7 @@ def _candidate_parameter_grid(
     return list(ParameterGrid(bundle.parameter_grid))
 
 
+# پارامترهای نامزدها را با اعتبارسنجی داخلی مقایسه می‌کند.
 def _tune_inner_candidates(
     prepared: list[PreparedCandidate],
     reference: pd.DataFrame,
@@ -525,6 +534,7 @@ def _tune_inner_candidates(
     return choices, rows, split_rows, splitter_name, split_count
 
 
+# ارزیابی تو در تو را برای یک هدف اجرا و نتایج را جمع‌آوری می‌کند.
 def run_nested_target(
     datasets: list[Dataset],
     candidate_specs: list[CandidateSpec],

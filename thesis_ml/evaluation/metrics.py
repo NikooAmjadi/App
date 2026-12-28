@@ -29,6 +29,7 @@ from ..tasks import TaskDefinition
 from .aggregation import subject_macro_primary_score
 
 
+# امتیاز یا احتمال پیش‌بینی مدل را استخراج می‌کند.
 def prediction_scores(estimator: Any, X: pd.DataFrame, task: TaskDefinition) -> np.ndarray:
     if not task.is_classification:
         return np.asarray(estimator.predict(X), dtype=float)
@@ -47,6 +48,7 @@ def prediction_scores(estimator: Any, X: pd.DataFrame, task: TaskDefinition) -> 
     return np.full((len(X), task.class_count), np.nan)
 
 
+# معیارهای ارزیابی طبقه‌بندی یا رگرسیون را محاسبه می‌کند.
 def compute_metrics(
     y_true: Sequence[float],
     y_pred: Sequence[float],
@@ -113,6 +115,7 @@ def compute_metrics(
     return result
 
 
+# بازه‌های اطمینان معیارها را با نمونه‌گیری مجدد از افراد برآورد می‌کند.
 def bootstrap_intervals(
     predictions: pd.DataFrame,
     repeats: int,

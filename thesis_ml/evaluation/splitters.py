@@ -16,10 +16,12 @@ class SubjectFold:
     validation_subjects: tuple[str, ...]
 
 
+# کلید مرتب‌سازی شناسه افراد را می‌سازد.
 def subject_sort_key(value: str) -> tuple[int, int | str]:
     return (0, int(value)) if value.isdigit() else (1, value)
 
 
+# تقسیم‌بندی مشترک افراد را برای اعتبارسنجی داخلی می‌سازد.
 def shared_inner_subject_splits(
     reference: pd.DataFrame,
     subject_column: str,
@@ -70,6 +72,7 @@ def shared_inner_subject_splits(
     )
 
 
+# تقسیم‌بندی گروهی معتبر برای اعتبارسنجی داخلی پیدا می‌کند.
 def valid_inner_splits(
     X: pd.DataFrame,
     y: np.ndarray,

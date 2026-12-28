@@ -12,12 +12,14 @@ DatasetLoader = Callable[[Path, AppConfig], Dataset]
 _ADAPTERS: dict[str, DatasetLoader] = {}
 
 
+# تابع بارگذاری داده را با نام مشخص ثبت می‌کند.
 def register_dataset_adapter(name: str, loader: DatasetLoader) -> None:
     if not name.strip():
         raise ExperimentError("Dataset adapter name cannot be empty")
     _ADAPTERS[name] = loader
 
 
+# تابع بارگذاری را از نام ثبت‌شده یا مسیر ماژول پیدا می‌کند.
 def resolve_dataset_adapter(name: str) -> DatasetLoader:
     if name in _ADAPTERS:
         return _ADAPTERS[name]

@@ -17,6 +17,7 @@ from ..errors import ExperimentError
 from ..utils import json_default
 
 
+# امکان نمایش نوار پیشرفت پویا را بررسی می‌کند.
 def _supports_dynamic_progress() -> bool:
     if bool(getattr(sys.stderr, "isatty", lambda: False)()):
         return True
@@ -29,6 +30,7 @@ def _supports_dynamic_progress() -> bool:
         return False
 
 
+# زمان بر حسب ثانیه را به شکل خوانا تبدیل می‌کند.
 def _duration(seconds: float | None) -> str:
     if seconds is None or seconds < 0:
         return "--:--"
@@ -43,6 +45,7 @@ def _duration(seconds: float | None) -> str:
 class ProgressReporter:
     """One updating tqdm bar plus a durable, line-oriented run log."""
 
+    # گزارشگر پیشرفت آموزش را آماده می‌کند.
     def __init__(
         self,
         total: int,
@@ -71,6 +74,7 @@ class ProgressReporter:
             disable=not self.dynamic,
         )
 
+    # پیام را همراه زمان در فایل گزارش می‌نویسد.
     def _write_log(self, level: str, message: str) -> None:
         if self.run_dir is None:
             return
@@ -78,6 +82,7 @@ class ProgressReporter:
         with (self.run_dir / "run.log").open("a", encoding="utf-8") as stream:
             stream.write(f"{stamp} | {level} | {message}\n")
 
+    # پیام را ثبت می‌کند و در صورت نیاز نمایش می‌دهد.
     def log(self, message: str, *, level: str = "INFO", console: bool = False) -> None:
         self._write_log(level, message)
         if console and self.enabled:
@@ -87,6 +92,7 @@ class ProgressReporter:
             else:
                 print(line, flush=True)
 
+    # پیشرفت آموزش را به‌روز می‌کند.
     def advance(
         self,
         units: int = 1,
@@ -112,6 +118,7 @@ class ProgressReporter:
         elif force and self.dynamic:
             self._bar.refresh()
 
+    # وضعیت فعلی و زمان باقی‌مانده را برمی‌گرداند.
     def snapshot(self) -> dict[str, Any]:
         now = time.perf_counter()
         fraction = self.completed / self.total
@@ -132,6 +139,7 @@ class ProgressReporter:
             "estimated_remaining": _duration(eta),
         }
 
+    # نوار پیشرفت را می‌بندد.
     def close(self) -> None:
         self._bar.close()
 
@@ -139,6 +147,7 @@ class ProgressReporter:
 class PhaseProgressReporter:
     """Progress and durable logging for a finite post-processing phase."""
 
+    # گزارشگر پیشرفت یک مرحله را آماده می‌کند.
     def __init__(
         self,
         total: int,
@@ -168,6 +177,7 @@ class PhaseProgressReporter:
             disable=not self.dynamic,
         )
 
+    # پیام مرحله را همراه زمان در گزارش می‌نویسد.
     def _write_log(self, level: str, message: str) -> None:
         if self.run_dir is None:
             return
@@ -175,6 +185,7 @@ class PhaseProgressReporter:
         with (self.run_dir / "run.log").open("a", encoding="utf-8") as stream:
             stream.write(f"{stamp} | {level} | {message}\n")
 
+    # پیام مرحله را در کنسول نمایش می‌دهد.
     def _console(self, level: str, message: str) -> None:
         if not self.enabled:
             return
@@ -184,11 +195,13 @@ class PhaseProgressReporter:
         else:
             print(line, flush=True)
 
+    # شروع مرحله را ثبت می‌کند.
     def start(self) -> None:
         message = f"phase={self.phase_name} | started | total={self.total}"
         self._write_log("INFO", message)
         self._console("INFO", message)
 
+    # تعداد موارد انجام‌شده در مرحله را به‌روز می‌کند.
     def advance(self, units: int = 1, *, detail: str = "") -> None:
         increment = min(max(int(units), 0), self.total - self.completed)
         self.completed += increment
@@ -197,6 +210,7 @@ class PhaseProgressReporter:
         if increment:
             self._bar.update(increment)
 
+    # پایان موفق مرحله را ثبت و نوار پیشرفت را می‌بندد.
     def finish(self) -> None:
         if self._finished:
             return
@@ -210,6 +224,7 @@ class PhaseProgressReporter:
         self._console("INFO", message)
         self._bar.close()
 
+    # خطای مرحله را ثبت و نوار پیشرفت را می‌بندد.
     def fail(self, exc: BaseException) -> None:
         if self._finished:
             return
@@ -232,10 +247,12 @@ class TargetCheckpointStore:
     task_kind: str
     enabled: bool
 
+    # مسیر پایگاه داده ذخیره وضعیت اجرا را برمی‌گرداند.
     @property
     def path(self) -> Path:
         return self.run_dir / "checkpoint.sqlite"
 
+    # جدول‌های ذخیره وضعیت را در صورت نیاز ایجاد می‌کند.
     def __post_init__(self) -> None:
         if not self.enabled:
             return
@@ -272,11 +289,13 @@ class TargetCheckpointStore:
             )
             connection.commit()
 
+    # اتصال به پایگاه داده ذخیره وضعیت را باز می‌کند.
     def _connect(self) -> sqlite3.Connection:
         connection = sqlite3.connect(self.path, timeout=30.0)
         connection.execute("PRAGMA synchronous=FULL")
         return connection
 
+    # نتیجه ذخیره‌شده مرحله را از پایگاه داده می‌خواند.
     def _load(
         self,
         stage: str,
@@ -321,6 +340,7 @@ class TargetCheckpointStore:
                 f"Invalid checkpoint payload for {candidate.candidate_id}"
             ) from exc
 
+    # نتیجه مرحله را در پایگاه داده ذخیره می‌کند.
     def _save(
         self,
         stage: str,
@@ -365,6 +385,7 @@ class TargetCheckpointStore:
         except sqlite3.Error as exc:
             raise ExperimentError(f"Cannot write checkpoint database: {self.path}") from exc
 
+    # نتیجه ذخیره‌شده اعتبارسنجی داخلی را می‌خواند.
     def load_inner(
         self,
         outer_fold: int,
@@ -373,6 +394,7 @@ class TargetCheckpointStore:
     ) -> dict[str, Any] | None:
         return self._load("inner", outer_fold, outer_subject, candidate)
 
+    # نتیجه اعتبارسنجی داخلی را ذخیره می‌کند.
     def save_inner(
         self,
         outer_fold: int,
@@ -382,6 +404,7 @@ class TargetCheckpointStore:
     ) -> None:
         self._save("inner", outer_fold, outer_subject, candidate, payload)
 
+    # نتیجه ذخیره‌شده ارزیابی بیرونی را می‌خواند.
     def load_outer(
         self,
         outer_fold: int,
@@ -390,6 +413,7 @@ class TargetCheckpointStore:
     ) -> dict[str, Any] | None:
         return self._load("outer", outer_fold, outer_subject, candidate)
 
+    # نتیجه ارزیابی بیرونی را ذخیره می‌کند.
     def save_outer(
         self,
         outer_fold: int,
@@ -399,6 +423,7 @@ class TargetCheckpointStore:
     ) -> None:
         self._save("outer", outer_fold, outer_subject, candidate, payload)
 
+    # وضعیت پیشرفت را در پایگاه داده ثبت می‌کند.
     def write_progress(self, reporter: ProgressReporter, **extra: Any) -> None:
         if not self.enabled:
             return

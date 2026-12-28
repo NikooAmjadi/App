@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 
+# هش SHA-256 فایل را برای تشخیص تغییر محتوای آن محاسبه می‌کند.
 def sha256_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -20,16 +21,19 @@ def sha256_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
     return digest.hexdigest()
 
 
+# از مقدار پایه و ورودی‌ها یک Seed تصادفی تکرارپذیر می‌سازد.
 def stable_seed(base_seed: int, *parts: Any) -> int:
     payload = "|".join(map(str, (base_seed, *parts))).encode("utf-8")
     return int.from_bytes(hashlib.sha256(payload).digest()[:4], "big")
 
 
+# متن را برای استفاده در نام فایل یا شناسه آماده می‌کند.
 def safe_token(value: str) -> str:
     token = re.sub(r"[^A-Za-z0-9._+-]+", "_", str(value)).strip("_.")
     return token or "run"
 
 
+# Seed مولدهای تصادفی را برای تکرارپذیری تنظیم می‌کند.
 def set_global_seed(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)
@@ -44,6 +48,7 @@ def set_global_seed(seed: int) -> None:
         pass
 
 
+# نوع‌های ویژه را به مقدار قابل ذخیره در JSON تبدیل می‌کند.
 def json_default(value: Any) -> Any:
     if isinstance(value, Path):
         return str(value)
@@ -56,6 +61,7 @@ def json_default(value: Any) -> Any:
     raise TypeError(f"Cannot serialize {type(value).__name__}")
 
 
+# جدول را ابتدا در فایل موقت می‌نویسد و سپس جایگزین می‌کند.
 def atomic_write_csv(table: pd.DataFrame, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
@@ -67,6 +73,7 @@ def atomic_write_csv(table: pd.DataFrame, path: Path) -> None:
             temporary.unlink()
 
 
+# داده را ابتدا در فایل موقت JSON می‌نویسد و سپس جایگزین می‌کند.
 def atomic_write_json(payload: Any, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")

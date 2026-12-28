@@ -11,6 +11,7 @@ from ..tasks import TaskDefinition
 from ..utils import atomic_write_csv
 
 
+# فراوانی برچسب‌های خام و کدگذاری‌شده را حساب می‌کند.
 def _distribution_rows(
     dataset: Dataset, target_name: str, task: TaskDefinition, config: AppConfig
 ) -> list[dict[str, object]]:
@@ -49,6 +50,7 @@ def _distribution_rows(
     return rows
 
 
+# همبستگی اسپیرمن بین جفت ویژگی‌ها را محاسبه می‌کند.
 def _correlations(dataset: Dataset) -> pd.DataFrame:
     features = sum(dataset.feature_columns.values(), [])
     correlation = dataset.table[features].corr(method="spearman", min_periods=3)
@@ -73,6 +75,7 @@ def _correlations(dataset: Dataset) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# گزارش‌های توصیفی و همبستگی ویژگی‌ها را ذخیره می‌کند.
 def write_descriptive_reports(
     run_dir: Path,
     datasets: list[Dataset],

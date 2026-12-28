@@ -11,6 +11,7 @@ from ..tasks import TaskDefinition
 from ..utils import stable_seed
 
 
+# آزمون آماری زوجی را برای دو مجموعه نتیجه انجام می‌دهد.
 def _paired_test(
     left: pd.DataFrame,
     right: pd.DataFrame,
@@ -125,6 +126,7 @@ def _paired_test(
     }
 
 
+# مقادیر احتمال را با روش هولم اصلاح می‌کند.
 def _holm(values: pd.Series) -> pd.Series:
     output = pd.Series(np.nan, index=values.index, dtype=float)
     finite = values.dropna().sort_values()
@@ -136,6 +138,7 @@ def _holm(values: pd.Series) -> pd.Series:
     return output
 
 
+# گروه‌های قابل مقایسه را برای آزمون آماری آماده می‌کند.
 def _comparison_groups(
     predictions: pd.DataFrame,
 ) -> list[tuple[pd.DataFrame, str, str]]:
@@ -179,6 +182,7 @@ def _comparison_groups(
     return groups
 
 
+# تعداد مقایسه‌های آماری قابل اجرا را حساب می‌کند.
 def paired_statistical_test_count(
     predictions: pd.DataFrame, task: TaskDefinition
 ) -> int:
@@ -192,6 +196,7 @@ def paired_statistical_test_count(
     )
 
 
+# آزمون‌های زوجی بین نامزدهای قابل مقایسه را اجرا می‌کند.
 def paired_statistical_tests(
     predictions: pd.DataFrame,
     task: TaskDefinition,
@@ -210,6 +215,7 @@ def paired_statistical_tests(
     total = paired_statistical_test_count(predictions, task)
     completed = 0
 
+    # نتایج یک گروه از نامزدها را به صورت زوجی مقایسه می‌کند.
     def compare(group: pd.DataFrame, comparison_type: str, family: str) -> None:
         nonlocal completed
         experiment_ids = group["experiment_id"].unique()

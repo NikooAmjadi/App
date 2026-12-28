@@ -18,6 +18,7 @@ from ..errors import ExperimentError
 GRAPH_SAMPLE_COLUMN = "__graph_sample_number"
 
 
+# شناسه داده را برای یافتن داده‌های گرافی آماده می‌کند.
 def _dataset_key(input_id: str | None) -> str:
     normalized = (input_id or "").strip().lower()
     for key in ("emognition", "case", "deap"):
@@ -29,11 +30,13 @@ def _dataset_key(input_id: str | None) -> str:
     )
 
 
+# خانواده ویژگی دیدپذیری را از نمایش انتخاب‌شده مشخص می‌کند.
 def _visibility_family(representation: str) -> str:
     families = set(representation.split("+"))
     return "nvg" if "nvg" in families else "hvg"
 
 
+# آرایه‌های مرجع گراف را برای داده ورودی آماده می‌کند.
 @lru_cache(maxsize=2048)
 def _reference_graph_arrays(
     dataset_name: str,
@@ -83,6 +86,7 @@ def _reference_graph_arrays(
 class GraphEstimator(BaseEstimator):
     """GCN/GAT over cached binary or weighted visibility graphs."""
 
+    # تنظیمات مدل گرافی را نگه می‌دارد.
     def __init__(
         self,
         model_name: str,
@@ -133,6 +137,7 @@ class GraphEstimator(BaseEstimator):
         self.cross_weight_threshold = cross_weight_threshold
         self.graph_cache_type = graph_cache_type
 
+    # کتابخانه‌های لازم برای مدل گرافی را بارگذاری می‌کند.
     @staticmethod
     def _dependencies() -> tuple[Any, ...]:
         try:
@@ -146,12 +151,14 @@ class GraphEstimator(BaseEstimator):
             raise ExperimentError("torch and torch-geometric are required for GCN/GAT") from exc
         return torch, nn, Adam, Data, DataLoader, GATConv, GCNConv, global_mean_pool
 
+    # دستگاه محاسباتی مدل را انتخاب می‌کند.
     def _device(self, torch: Any) -> Any:
         if self.device == "cuda" and not torch.cuda.is_available():
             raise ExperimentError("graph_device='cuda' but CUDA is unavailable")
         use_cuda = self.device == "cuda" or (self.device == "auto" and torch.cuda.is_available())
         return torch.device("cuda" if use_cuda else "cpu")
 
+    # نمونه‌های ورودی را به گراف‌های قابل آموزش تبدیل می‌کند.
     def _graphs(self, X: Any, y: Any | None = None) -> list[Any]:
         torch, _, _, Data, _, _, _, _ = self._dependencies()
         if not hasattr(X, "columns") or GRAPH_SAMPLE_COLUMN not in X.columns:
@@ -187,6 +194,7 @@ class GraphEstimator(BaseEstimator):
             graphs.append(Data(**kwargs))
         return graphs
 
+    # شبکه عصبی گرافی را می‌سازد.
     def _make_model(self, in_channels: int) -> Any:
         torch, nn, _, _, _, GATConv, GCNConv, global_mean_pool = self._dependencies()
         hidden = self.hidden_channels
@@ -196,6 +204,7 @@ class GraphEstimator(BaseEstimator):
         heads = self.heads
 
         class Network(nn.Module):
+            # لایه‌های شبکه گرافی را ایجاد می‌کند.
             def __init__(self) -> None:
                 super().__init__()
                 if model_name == "gcn":
@@ -224,6 +233,7 @@ class GraphEstimator(BaseEstimator):
                 self.norm2 = nn.LayerNorm(final_width)
                 self.output = nn.Linear(final_width, output_count)
 
+            # داده گراف را از لایه‌های شبکه عبور می‌دهد.
             def forward(self, batch: Any) -> Any:
                 if model_name == "gcn":
                     x = self.conv1(batch.x, batch.edge_index, batch.edge_weight)
@@ -243,6 +253,7 @@ class GraphEstimator(BaseEstimator):
 
         return Network()
 
+    # مدل گرافی را آموزش می‌دهد و تعداد دوره‌ها را با اعتبارسنجی انتخاب می‌کند.
     def fit(self, X: Any, y: Any, groups: Any | None = None) -> "GraphEstimator":
         torch, nn, Adam, _, DataLoader, _, _, _ = self._dependencies()
         torch.manual_seed(self.random_state)
@@ -252,6 +263,7 @@ class GraphEstimator(BaseEstimator):
         graphs = self._graphs(X, labels)
         generator = torch.Generator().manual_seed(self.random_state)
 
+        # تابع خطای مناسب نوع مسئله و برچسب‌ها را می‌سازد.
         def criterion_for(selected_labels: np.ndarray) -> Any:
             if self.task_kind == "regression":
                 return nn.MSELoss()
@@ -384,6 +396,7 @@ class GraphEstimator(BaseEstimator):
             self.classes_ = np.arange(self.class_count)
         return self
 
+    # خروجی خام مدل گرافی را محاسبه می‌کند.
     def _raw(self, X: Any) -> np.ndarray:
         torch, _, _, _, DataLoader, _, _, _ = self._dependencies()
         loader = DataLoader(self._graphs(X), batch_size=self.eval_batch_size, shuffle=False, num_workers=0)
@@ -394,10 +407,12 @@ class GraphEstimator(BaseEstimator):
                 outputs.append(self.model_(batch.to(self.device_)).cpu().numpy())
         return np.concatenate(outputs)
 
+    # پیش‌بینی نهایی مدل گرافی را برمی‌گرداند.
     def predict(self, X: Any) -> np.ndarray:
         raw = self._raw(X)
         return raw.reshape(-1) if self.task_kind == "regression" else raw.argmax(axis=1)
 
+    # احتمال کلاس‌ها را از خروجی مدل گرافی می‌سازد.
     def predict_proba(self, X: Any) -> np.ndarray:
         if self.task_kind == "regression":
             raise AttributeError("Regression graph models do not expose probabilities")
@@ -407,6 +422,7 @@ class GraphEstimator(BaseEstimator):
         return exponent / exponent.sum(axis=1, keepdims=True)
 
 
+# ویژگی‌های هر حسگر را به جایگاه‌های گره گراف نگاشت می‌کند.
 def graph_node_groups(
     features: list[str],
     representation: str,

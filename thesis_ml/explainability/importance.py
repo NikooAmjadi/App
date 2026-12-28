@@ -10,6 +10,7 @@ from ..errors import ExperimentError
 from ..tasks import TaskDefinition
 
 
+# اهمیت ویژگی‌ها را با جابه‌جایی مقادیر آن‌ها محاسبه می‌کند.
 def permutation_rows(
     estimator: Any,
     X: pd.DataFrame,
@@ -43,6 +44,7 @@ def permutation_rows(
     ]
 
 
+# مقادیر SHAP را بر اساس خروجی مدل جدا می‌کند.
 def _output_slices(values: np.ndarray, task: TaskDefinition) -> list[tuple[str, np.ndarray]]:
     array = np.asarray(values)
     if array.ndim == 2:
@@ -59,6 +61,7 @@ def _output_slices(values: np.ndarray, task: TaskDefinition) -> list[tuple[str, 
     return [(name, array[:, :, index]) for index, name in enumerate(task.class_names)]
 
 
+# اهمیت کلی و در صورت نیاز محلی ویژگی‌ها را با SHAP محاسبه می‌کند.
 def shap_rows(
     estimator: Any,
     X_train: pd.DataFrame,
@@ -82,6 +85,7 @@ def shap_rows(
     background = X_train.iloc[background_index]
     explained = X_test.iloc[test_index]
     if task.is_classification:
+        # خروجی مدل طبقه‌بندی را برای محاسبه SHAP برمی‌گرداند.
         def prediction_function(values: Any) -> np.ndarray:
             try:
                 return np.asarray(estimator.predict_proba(values), dtype=float)

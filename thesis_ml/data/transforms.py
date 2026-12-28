@@ -9,6 +9,7 @@ from ..errors import ExperimentError
 from ..tasks import TaskDefinition
 
 
+# ستون‌های ویژگی مربوط به نمایش انتخاب‌شده را به ترتیب برمی‌گرداند.
 def representation_columns(
     dataset: Dataset, representation: str, config: AppConfig
 ) -> list[str]:
@@ -16,6 +17,7 @@ def representation_columns(
     return sum((dataset.feature_columns[family] for family in families), [])
 
 
+# جدول ورودی مدل را با برچسب‌های هدف می‌سازد و در حالت تجمیعی، میانگین و انحراف معیار ویژگی‌ها را برای هر آزمون محاسبه می‌کند.
 def build_model_table(
     dataset: Dataset,
     target_name: str,

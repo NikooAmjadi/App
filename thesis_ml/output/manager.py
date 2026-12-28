@@ -18,6 +18,7 @@ from ..task_presets import get_task_preset
 from ..utils import atomic_write_csv, atomic_write_json, json_default, safe_token
 
 
+# نسخه کتابخانه‌های مورد استفاده را جمع‌آوری می‌کند.
 def _dependency_versions() -> dict[str, str | None]:
     names = ("numpy", "pandas", "scipy", "scikit-learn", "shap", "torch", "torch-geometric", "xgboost")
     versions: dict[str, str | None] = {"python": platform.python_version()}
@@ -29,6 +30,7 @@ def _dependency_versions() -> dict[str, str | None]:
     return versions
 
 
+# بخش‌های مؤثر تنظیمات بر تحلیل را جدا می‌کند.
 def _analysis_contract(config: AppConfig) -> dict[str, Any]:
     classification = config.task.kind != "regression"
     task_preset = get_task_preset(config.task.preset_set, config.task.kind)
@@ -66,6 +68,7 @@ def _analysis_contract(config: AppConfig) -> dict[str, Any]:
     }
 
 
+# هش تنظیمات و داده‌ها را برای شناسایی اجرا می‌سازد.
 def configuration_hash(config: AppConfig, datasets: list[Dataset]) -> str:
     task_preset = get_task_preset(config.task.preset_set, config.task.kind)
     configuration = asdict(config)
@@ -90,6 +93,7 @@ def configuration_hash(config: AppConfig, datasets: list[Dataset]) -> str:
 
 
 class OutputManager:
+    # پوشه خروجی و وضعیت ادامه اجرای قبلی را آماده می‌کند.
     def __init__(self, config: AppConfig, datasets: list[Dataset]):
         fingerprint = configuration_hash(config, datasets)
         self.config = config
@@ -132,10 +136,12 @@ class OutputManager:
                     raise ExperimentError(f"Run directory already exists: {path}")
             self.run_dir.mkdir(parents=True)
 
+    # مسیر پوشه اجراهای تکمیل‌شده را برمی‌گرداند.
     @property
     def completed_dir(self) -> Path:
         return self.run_dir.with_name(f"[C]{self.run_dir.name}")
 
+    # اجرای تکمیل‌شده را علامت‌گذاری می‌کند.
     def mark_complete(self) -> None:
         if self.run_dir.name.startswith("[C]"):
             return
@@ -144,6 +150,7 @@ class OutputManager:
             raise ExperimentError(f"Completed run directory already exists: {destination}")
         self.run_dir = self.run_dir.rename(destination)
 
+    # اطلاعات و وضعیت اجرا را در فایل مشخصات می‌نویسد.
     def write_manifest(
         self,
         status: str,
@@ -182,10 +189,12 @@ class OutputManager:
         }
         atomic_write_json(payload, self.run_dir / "run_manifest.json")
 
+    # گزارش شرایط پذیرش افراد و ورودی‌ها را ذخیره می‌کند.
     def write_eligibility(self, participants: list[dict[str, Any]], inputs: list[dict[str, Any]]) -> None:
         atomic_write_csv(pd.DataFrame(participants), self.run_dir / "participant_eligibility.csv")
         atomic_write_csv(pd.DataFrame(inputs), self.run_dir / "input_eligibility.csv")
 
+    # جدول‌های نتایج و وضعیت پیشرفت را ذخیره می‌کند.
     def write_results(self, results: RunResults, progress: dict[str, Any]) -> None:
         output = self.config.output
         if output.save_summary:
@@ -244,6 +253,7 @@ class OutputManager:
         ):
             atomic_write_csv(pd.DataFrame(results.shap_values), self.run_dir / "shap_values.csv")
 
+    # فایل‌های ذخیره وضعیت را در پایان اجرا نهایی می‌کند.
     def finalize_checkpoint(self) -> None:
         if (
             self.config.output.save_checkpoints

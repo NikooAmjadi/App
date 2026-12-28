@@ -41,6 +41,7 @@ class RunResults:
     tuned_candidates: list[dict[str, Any]] = field(default_factory=list)
     window_predictions: list[dict[str, Any]] = field(default_factory=list)
 
+    # نتایج ارزیابی تو در تو را به مجموعه نتایج اجرا اضافه می‌کند.
     def add_nested(self, result: "NestedTargetResult") -> None:
         self.summaries.extend(result.summaries)
         self.folds.extend(result.folds)

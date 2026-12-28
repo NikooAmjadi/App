@@ -12,5 +12,6 @@ class ModelBundle:
     is_graph: bool = False
 
 
+# پیشوند مرحله طبقه‌بندی را به نام پارامترها اضافه می‌کند.
 def prefixed_grid(grid: dict[str, list[Any]]) -> dict[str, list[Any]]:
     return {f"clf__{key}": value for key, value in grid.items()}

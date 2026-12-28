@@ -2,7 +2,7 @@
 
 ## Run locally
 
-From the App folder, use a Python installation with Tkinter. The Windows Python installer includes Tcl/Tk by default.
+From the App folder, run this in command prompt:
 
 ```powershell
 python -m pip install -r requirements.txt

@@ -9,7 +9,7 @@
 """Build a validated HDF5 representation of the raw CASE dataset.
 
 The original tab-delimited physiological and joystick files remain the source
-of truth.  Each participant is stored once as a continuous recording, while
+of truth. Each participant is stored once as a continuous recording, while
 segment and emotional-trial groups contain stop-exclusive row slices into that
 recording.  This avoids copying multi-million-sample signals for every trial.
 
@@ -20,7 +20,7 @@ Both source values and calibrated values are retained:
 * annotation ``raw_values`` are joystick X/Y integers and ``values`` are the
   continuous valence/arousal coordinates on the original 0.5--9.5 scale.
 
-Only trusted CASE files should be supplied.  The builder hashes every consumed
+Only trusted CASE files should be supplied. The builder hashes every consumed
 source file, validates the completed temporary HDF5 file, and publishes it with
 an atomic replacement.
 """
