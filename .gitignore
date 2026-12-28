@@ -1,7 +1,11 @@
 __pycache__/
 .venv/
-/datasets/
-/data/
-/model_results/
+
+/data/*
+!/data/.gitkeep
+
+/datasets/*
+!/datasets/.gitkeep
+
 /App.rar
 *.[rR][aA][rR]

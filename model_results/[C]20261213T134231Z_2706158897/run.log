@@ -1,0 +1,338 @@
+2026-12-13T13:42:31.880580+00:00 | INFO | target=valence started | candidates=2 | outer_subjects=42/42 | common_trials=304
+2026-12-13T13:42:31.880774+00:00 | INFO | target=valence | outer=1/42 | subject=22 | tuning_started
+2026-12-13T13:45:27.807867+00:00 | INFO | target=valence | outer=1/42 | subject=22 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T13:46:18.016906+00:00 | INFO | target=valence | outer=1/42 | subject=22 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T13:46:18.017045+00:00 | INFO | target=valence | outer=1/42 | subject=22 | complete
+2026-12-13T13:46:18.017295+00:00 | INFO | target=valence | outer=2/42 | subject=23 | tuning_started
+2026-12-13T13:48:46.577398+00:00 | INFO | target=valence | outer=2/42 | subject=23 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.25
+2026-12-13T13:49:30.128005+00:00 | INFO | target=valence | outer=2/42 | subject=23 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.125
+2026-12-13T13:49:30.128136+00:00 | INFO | target=valence | outer=2/42 | subject=23 | complete
+2026-12-13T13:49:30.128246+00:00 | INFO | target=valence | outer=3/42 | subject=24 | tuning_started
+2026-12-13T13:51:55.482012+00:00 | INFO | target=valence | outer=3/42 | subject=24 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T13:52:41.364064+00:00 | INFO | target=valence | outer=3/42 | subject=24 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T13:52:41.364202+00:00 | INFO | target=valence | outer=3/42 | subject=24 | complete
+2026-12-13T13:52:41.364311+00:00 | INFO | target=valence | outer=4/42 | subject=25 | tuning_started
+2026-12-13T13:55:06.041167+00:00 | INFO | target=valence | outer=4/42 | subject=25 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T13:55:37.424931+00:00 | INFO | target=valence | outer=4/42 | subject=25 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T13:55:37.425064+00:00 | INFO | target=valence | outer=4/42 | subject=25 | complete
+2026-12-13T13:55:37.425173+00:00 | INFO | target=valence | outer=5/42 | subject=26 | tuning_started
+2026-12-13T13:58:23.535656+00:00 | INFO | target=valence | outer=5/42 | subject=26 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.25
+2026-12-13T13:59:12.644691+00:00 | INFO | target=valence | outer=5/42 | subject=26 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T13:59:12.644825+00:00 | INFO | target=valence | outer=5/42 | subject=26 | complete
+2026-12-13T13:59:12.644936+00:00 | INFO | target=valence | outer=6/42 | subject=27 | tuning_started
+2026-12-13T14:01:54.774004+00:00 | INFO | target=valence | outer=6/42 | subject=27 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.4
+2026-12-13T14:02:25.966051+00:00 | INFO | target=valence | outer=6/42 | subject=27 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.666667
+2026-12-13T14:02:25.966185+00:00 | INFO | target=valence | outer=6/42 | subject=27 | complete
+2026-12-13T14:02:25.966293+00:00 | INFO | target=valence | outer=7/42 | subject=28 | tuning_started
+2026-12-13T14:05:06.024845+00:00 | INFO | target=valence | outer=7/42 | subject=28 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:05:38.733544+00:00 | INFO | target=valence | outer=7/42 | subject=28 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:05:38.733693+00:00 | INFO | target=valence | outer=7/42 | subject=28 | complete
+2026-12-13T14:05:38.733804+00:00 | INFO | target=valence | outer=8/42 | subject=29 | tuning_started
+2026-12-13T14:08:13.160703+00:00 | INFO | target=valence | outer=8/42 | subject=29 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:08:47.636176+00:00 | INFO | target=valence | outer=8/42 | subject=29 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:08:47.636310+00:00 | INFO | target=valence | outer=8/42 | subject=29 | complete
+2026-12-13T14:08:47.636420+00:00 | INFO | target=valence | outer=9/42 | subject=30 | tuning_started
+2026-12-13T14:11:20.355047+00:00 | INFO | target=valence | outer=9/42 | subject=30 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.916667
+2026-12-13T14:11:58.388942+00:00 | INFO | target=valence | outer=9/42 | subject=30 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:11:58.389075+00:00 | INFO | target=valence | outer=9/42 | subject=30 | complete
+2026-12-13T14:11:58.389183+00:00 | INFO | target=valence | outer=10/42 | subject=31 | tuning_started
+2026-12-13T14:14:49.574738+00:00 | INFO | target=valence | outer=10/42 | subject=31 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T14:15:39.408828+00:00 | INFO | target=valence | outer=10/42 | subject=31 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T14:15:39.408943+00:00 | INFO | target=valence | outer=10/42 | subject=31 | complete
+2026-12-13T14:15:39.409036+00:00 | INFO | target=valence | outer=11/42 | subject=32 | tuning_started
+2026-12-13T14:18:27.727863+00:00 | INFO | target=valence | outer=11/42 | subject=32 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T14:19:05.145064+00:00 | INFO | target=valence | outer=11/42 | subject=32 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:19:05.145200+00:00 | INFO | target=valence | outer=11/42 | subject=32 | complete
+2026-12-13T14:19:05.145310+00:00 | INFO | target=valence | outer=12/42 | subject=33 | tuning_started
+2026-12-13T14:21:34.505517+00:00 | INFO | target=valence | outer=12/42 | subject=33 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T14:22:03.839255+00:00 | INFO | target=valence | outer=12/42 | subject=33 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T14:22:03.839390+00:00 | INFO | target=valence | outer=12/42 | subject=33 | complete
+2026-12-13T14:22:03.839500+00:00 | INFO | target=valence | outer=13/42 | subject=34 | tuning_started
+2026-12-13T14:24:45.191558+00:00 | INFO | target=valence | outer=13/42 | subject=34 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:25:36.208941+00:00 | INFO | target=valence | outer=13/42 | subject=34 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T14:25:36.209077+00:00 | INFO | target=valence | outer=13/42 | subject=34 | complete
+2026-12-13T14:25:36.209187+00:00 | INFO | target=valence | outer=14/42 | subject=35 | tuning_started
+2026-12-13T14:28:15.152888+00:00 | INFO | target=valence | outer=14/42 | subject=35 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:28:44.313550+00:00 | INFO | target=valence | outer=14/42 | subject=35 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:28:44.313703+00:00 | INFO | target=valence | outer=14/42 | subject=35 | complete
+2026-12-13T14:28:44.313815+00:00 | INFO | target=valence | outer=15/42 | subject=36 | tuning_started
+2026-12-13T14:31:14.763942+00:00 | INFO | target=valence | outer=15/42 | subject=36 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:31:49.072641+00:00 | INFO | target=valence | outer=15/42 | subject=36 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:31:49.072755+00:00 | INFO | target=valence | outer=15/42 | subject=36 | complete
+2026-12-13T14:31:49.072861+00:00 | INFO | target=valence | outer=16/42 | subject=37 | tuning_started
+2026-12-13T14:34:27.341504+00:00 | INFO | target=valence | outer=16/42 | subject=37 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.666667
+2026-12-13T14:35:14.458850+00:00 | INFO | target=valence | outer=16/42 | subject=37 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:35:14.458986+00:00 | INFO | target=valence | outer=16/42 | subject=37 | complete
+2026-12-13T14:35:14.459096+00:00 | INFO | target=valence | outer=17/42 | subject=38 | tuning_started
+2026-12-13T14:37:26.869047+00:00 | INFO | target=valence | outer=17/42 | subject=38 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:38:07.319647+00:00 | INFO | target=valence | outer=17/42 | subject=38 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:38:07.319783+00:00 | INFO | target=valence | outer=17/42 | subject=38 | complete
+2026-12-13T14:38:07.319893+00:00 | INFO | target=valence | outer=18/42 | subject=39 | tuning_started
+2026-12-13T14:41:04.255490+00:00 | INFO | target=valence | outer=18/42 | subject=39 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.416667
+2026-12-13T14:41:41.814367+00:00 | INFO | target=valence | outer=18/42 | subject=39 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.416667
+2026-12-13T14:41:41.814502+00:00 | INFO | target=valence | outer=18/42 | subject=39 | complete
+2026-12-13T14:41:41.814612+00:00 | INFO | target=valence | outer=19/42 | subject=40 | tuning_started
+2026-12-13T14:44:33.091843+00:00 | INFO | target=valence | outer=19/42 | subject=40 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.571429
+2026-12-13T14:45:02.683921+00:00 | INFO | target=valence | outer=19/42 | subject=40 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.142857
+2026-12-13T14:45:02.684055+00:00 | INFO | target=valence | outer=19/42 | subject=40 | complete
+2026-12-13T14:45:02.684163+00:00 | INFO | target=valence | outer=20/42 | subject=41 | tuning_started
+2026-12-13T14:47:35.827800+00:00 | INFO | target=valence | outer=20/42 | subject=41 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.65
+2026-12-13T14:48:09.161612+00:00 | INFO | target=valence | outer=20/42 | subject=41 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:48:09.161746+00:00 | INFO | target=valence | outer=20/42 | subject=41 | complete
+2026-12-13T14:48:09.161857+00:00 | INFO | target=valence | outer=21/42 | subject=42 | tuning_started
+2026-12-13T14:50:51.030578+00:00 | INFO | target=valence | outer=21/42 | subject=42 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.466667
+2026-12-13T14:51:39.664652+00:00 | INFO | target=valence | outer=21/42 | subject=42 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.533333
+2026-12-13T14:51:39.664786+00:00 | INFO | target=valence | outer=21/42 | subject=42 | complete
+2026-12-13T14:51:39.664894+00:00 | INFO | target=valence | outer=22/42 | subject=43 | tuning_started
+2026-12-13T14:54:22.758629+00:00 | INFO | target=valence | outer=22/42 | subject=43 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.3
+2026-12-13T14:54:53.084031+00:00 | INFO | target=valence | outer=22/42 | subject=43 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:54:53.084152+00:00 | INFO | target=valence | outer=22/42 | subject=43 | complete
+2026-12-13T14:54:53.084250+00:00 | INFO | target=valence | outer=23/42 | subject=44 | tuning_started
+2026-12-13T14:57:19.386157+00:00 | INFO | target=valence | outer=23/42 | subject=44 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:58:02.445113+00:00 | INFO | target=valence | outer=23/42 | subject=44 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T14:58:02.445249+00:00 | INFO | target=valence | outer=23/42 | subject=44 | complete
+2026-12-13T14:58:02.445358+00:00 | INFO | target=valence | outer=24/42 | subject=45 | tuning_started
+2026-12-13T15:00:40.964018+00:00 | INFO | target=valence | outer=24/42 | subject=45 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.125
+2026-12-13T15:01:21.506288+00:00 | INFO | target=valence | outer=24/42 | subject=45 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.125
+2026-12-13T15:01:21.506422+00:00 | INFO | target=valence | outer=24/42 | subject=45 | complete
+2026-12-13T15:01:21.506531+00:00 | INFO | target=valence | outer=25/42 | subject=46 | tuning_started
+2026-12-13T15:03:49.766705+00:00 | INFO | target=valence | outer=25/42 | subject=46 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T15:04:30.575652+00:00 | INFO | target=valence | outer=25/42 | subject=46 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.125
+2026-12-13T15:04:30.575799+00:00 | INFO | target=valence | outer=25/42 | subject=46 | complete
+2026-12-13T15:04:30.575911+00:00 | INFO | target=valence | outer=26/42 | subject=47 | tuning_started
+2026-12-13T15:07:05.869539+00:00 | INFO | target=valence | outer=26/42 | subject=47 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.733333
+2026-12-13T15:07:44.378426+00:00 | INFO | target=valence | outer=26/42 | subject=47 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:07:44.378568+00:00 | INFO | target=valence | outer=26/42 | subject=47 | complete
+2026-12-13T15:07:44.378680+00:00 | INFO | target=valence | outer=27/42 | subject=49 | tuning_started
+2026-12-13T15:09:53.480297+00:00 | INFO | target=valence | outer=27/42 | subject=49 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:10:32.747495+00:00 | INFO | target=valence | outer=27/42 | subject=49 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T15:10:32.747628+00:00 | INFO | target=valence | outer=27/42 | subject=49 | complete
+2026-12-13T15:10:32.747737+00:00 | INFO | target=valence | outer=28/42 | subject=50 | tuning_started
+2026-12-13T15:13:16.183141+00:00 | INFO | target=valence | outer=28/42 | subject=50 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:14:01.017131+00:00 | INFO | target=valence | outer=28/42 | subject=50 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T15:14:01.017265+00:00 | INFO | target=valence | outer=28/42 | subject=50 | complete
+2026-12-13T15:14:01.017375+00:00 | INFO | target=valence | outer=29/42 | subject=51 | tuning_started
+2026-12-13T15:16:35.269317+00:00 | INFO | target=valence | outer=29/42 | subject=51 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:17:24.153365+00:00 | INFO | target=valence | outer=29/42 | subject=51 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T15:17:24.153505+00:00 | INFO | target=valence | outer=29/42 | subject=51 | complete
+2026-12-13T15:17:24.153615+00:00 | INFO | target=valence | outer=30/42 | subject=52 | tuning_started
+2026-12-13T15:19:55.163852+00:00 | INFO | target=valence | outer=30/42 | subject=52 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:20:41.322815+00:00 | INFO | target=valence | outer=30/42 | subject=52 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:20:41.322948+00:00 | INFO | target=valence | outer=30/42 | subject=52 | complete
+2026-12-13T15:20:41.323057+00:00 | INFO | target=valence | outer=31/42 | subject=53 | tuning_started
+2026-12-13T15:23:35.675306+00:00 | INFO | target=valence | outer=31/42 | subject=53 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.875
+2026-12-13T15:24:10.484160+00:00 | INFO | target=valence | outer=31/42 | subject=53 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:24:10.484312+00:00 | INFO | target=valence | outer=31/42 | subject=53 | complete
+2026-12-13T15:24:10.484425+00:00 | INFO | target=valence | outer=32/42 | subject=54 | tuning_started
+2026-12-13T15:26:48.069719+00:00 | INFO | target=valence | outer=32/42 | subject=54 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:27:39.137133+00:00 | INFO | target=valence | outer=32/42 | subject=54 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:27:39.137267+00:00 | INFO | target=valence | outer=32/42 | subject=54 | complete
+2026-12-13T15:27:39.137376+00:00 | INFO | target=valence | outer=33/42 | subject=55 | tuning_started
+2026-12-13T15:30:03.847530+00:00 | INFO | target=valence | outer=33/42 | subject=55 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.6
+2026-12-13T15:30:36.389542+00:00 | INFO | target=valence | outer=33/42 | subject=55 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:30:36.389675+00:00 | INFO | target=valence | outer=33/42 | subject=55 | complete
+2026-12-13T15:30:36.389782+00:00 | INFO | target=valence | outer=34/42 | subject=56 | tuning_started
+2026-12-13T15:33:18.291955+00:00 | INFO | target=valence | outer=34/42 | subject=56 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.583333
+2026-12-13T15:33:47.725738+00:00 | INFO | target=valence | outer=34/42 | subject=56 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:33:47.725873+00:00 | INFO | target=valence | outer=34/42 | subject=56 | complete
+2026-12-13T15:33:47.725986+00:00 | INFO | target=valence | outer=35/42 | subject=57 | tuning_started
+2026-12-13T15:36:23.938221+00:00 | INFO | target=valence | outer=35/42 | subject=57 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T15:36:56.653462+00:00 | INFO | target=valence | outer=35/42 | subject=57 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:36:56.653594+00:00 | INFO | target=valence | outer=35/42 | subject=57 | complete
+2026-12-13T15:36:56.653703+00:00 | INFO | target=valence | outer=36/42 | subject=58 | tuning_started
+2026-12-13T15:39:59.731056+00:00 | INFO | target=valence | outer=36/42 | subject=58 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:40:48.073435+00:00 | INFO | target=valence | outer=36/42 | subject=58 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.25
+2026-12-13T15:40:48.073569+00:00 | INFO | target=valence | outer=36/42 | subject=58 | complete
+2026-12-13T15:40:48.073709+00:00 | INFO | target=valence | outer=37/42 | subject=59 | tuning_started
+2026-12-13T15:43:17.250552+00:00 | INFO | target=valence | outer=37/42 | subject=59 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:43:47.509322+00:00 | INFO | target=valence | outer=37/42 | subject=59 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.333333
+2026-12-13T15:43:47.509455+00:00 | INFO | target=valence | outer=37/42 | subject=59 | complete
+2026-12-13T15:43:47.509583+00:00 | INFO | target=valence | outer=38/42 | subject=60 | tuning_started
+2026-12-13T15:46:05.036242+00:00 | INFO | target=valence | outer=38/42 | subject=60 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:46:40.603471+00:00 | INFO | target=valence | outer=38/42 | subject=60 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T15:46:40.603608+00:00 | INFO | target=valence | outer=38/42 | subject=60 | complete
+2026-12-13T15:46:40.603718+00:00 | INFO | target=valence | outer=39/42 | subject=61 | tuning_started
+2026-12-13T15:49:17.680709+00:00 | INFO | target=valence | outer=39/42 | subject=61 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.7
+2026-12-13T15:49:52.997844+00:00 | INFO | target=valence | outer=39/42 | subject=61 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:49:52.997977+00:00 | INFO | target=valence | outer=39/42 | subject=61 | complete
+2026-12-13T15:49:52.998085+00:00 | INFO | target=valence | outer=40/42 | subject=62 | tuning_started
+2026-12-13T15:52:32.875164+00:00 | INFO | target=valence | outer=40/42 | subject=62 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:53:21.367501+00:00 | INFO | target=valence | outer=40/42 | subject=62 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.291667
+2026-12-13T15:53:21.367636+00:00 | INFO | target=valence | outer=40/42 | subject=62 | complete
+2026-12-13T15:53:21.367745+00:00 | INFO | target=valence | outer=41/42 | subject=63 | tuning_started
+2026-12-13T15:55:38.644395+00:00 | INFO | target=valence | outer=41/42 | subject=63 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T15:56:26.770182+00:00 | INFO | target=valence | outer=41/42 | subject=63 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.333333
+2026-12-13T15:56:26.770317+00:00 | INFO | target=valence | outer=41/42 | subject=63 | complete
+2026-12-13T15:56:26.770426+00:00 | INFO | target=valence | outer=42/42 | subject=64 | tuning_started
+2026-12-13T15:59:15.697547+00:00 | INFO | target=valence | outer=42/42 | subject=64 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T16:00:03.714938+00:00 | INFO | target=valence | outer=42/42 | subject=64 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:00:03.715075+00:00 | INFO | target=valence | outer=42/42 | subject=64 | complete
+2026-12-13T16:00:04.026224+00:00 | INFO | target=arousal started | candidates=2 | outer_subjects=42/42 | common_trials=278
+2026-12-13T16:00:04.026342+00:00 | INFO | target=arousal | outer=1/42 | subject=22 | tuning_started
+2026-12-13T16:02:45.625564+00:00 | INFO | target=arousal | outer=1/42 | subject=22 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T16:03:31.009522+00:00 | INFO | target=arousal | outer=1/42 | subject=22 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T16:03:31.009657+00:00 | INFO | target=arousal | outer=1/42 | subject=22 | complete
+2026-12-13T16:03:31.009788+00:00 | INFO | target=arousal | outer=2/42 | subject=23 | tuning_started
+2026-12-13T16:06:18.188856+00:00 | INFO | target=arousal | outer=2/42 | subject=23 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:07:03.362591+00:00 | INFO | target=arousal | outer=2/42 | subject=23 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.416667
+2026-12-13T16:07:03.362734+00:00 | INFO | target=arousal | outer=2/42 | subject=23 | complete
+2026-12-13T16:07:03.362844+00:00 | INFO | target=arousal | outer=3/42 | subject=24 | tuning_started
+2026-12-13T16:09:46.806613+00:00 | INFO | target=arousal | outer=3/42 | subject=24 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.125
+2026-12-13T16:10:28.298825+00:00 | INFO | target=arousal | outer=3/42 | subject=24 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:10:28.298960+00:00 | INFO | target=arousal | outer=3/42 | subject=24 | complete
+2026-12-13T16:10:28.299070+00:00 | INFO | target=arousal | outer=4/42 | subject=25 | tuning_started
+2026-12-13T16:13:03.342760+00:00 | INFO | target=arousal | outer=4/42 | subject=25 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.785714
+2026-12-13T16:13:39.393264+00:00 | INFO | target=arousal | outer=4/42 | subject=25 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.571429
+2026-12-13T16:13:39.393399+00:00 | INFO | target=arousal | outer=4/42 | subject=25 | complete
+2026-12-13T16:13:39.393508+00:00 | INFO | target=arousal | outer=5/42 | subject=26 | tuning_started
+2026-12-13T16:16:12.795593+00:00 | INFO | target=arousal | outer=5/42 | subject=26 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.35
+2026-12-13T16:16:56.720980+00:00 | INFO | target=arousal | outer=5/42 | subject=26 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.45
+2026-12-13T16:16:56.721114+00:00 | INFO | target=arousal | outer=5/42 | subject=26 | complete
+2026-12-13T16:16:56.721223+00:00 | INFO | target=arousal | outer=6/42 | subject=27 | tuning_started
+2026-12-13T16:19:16.748057+00:00 | INFO | target=arousal | outer=6/42 | subject=27 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.533333
+2026-12-13T16:19:48.050462+00:00 | INFO | target=arousal | outer=6/42 | subject=27 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:19:48.050597+00:00 | INFO | target=arousal | outer=6/42 | subject=27 | complete
+2026-12-13T16:19:48.050707+00:00 | INFO | target=arousal | outer=7/42 | subject=28 | tuning_started
+2026-12-13T16:22:34.561161+00:00 | INFO | target=arousal | outer=7/42 | subject=28 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:23:20.828494+00:00 | INFO | target=arousal | outer=7/42 | subject=28 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:23:20.828627+00:00 | INFO | target=arousal | outer=7/42 | subject=28 | complete
+2026-12-13T16:23:20.828736+00:00 | INFO | target=arousal | outer=8/42 | subject=29 | tuning_started
+2026-12-13T16:25:57.420489+00:00 | INFO | target=arousal | outer=8/42 | subject=29 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.4
+2026-12-13T16:26:40.987772+00:00 | INFO | target=arousal | outer=8/42 | subject=29 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:26:40.987908+00:00 | INFO | target=arousal | outer=8/42 | subject=29 | complete
+2026-12-13T16:26:40.988085+00:00 | INFO | target=arousal | outer=9/42 | subject=30 | tuning_started
+2026-12-13T16:29:16.098300+00:00 | INFO | target=arousal | outer=9/42 | subject=30 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:30:01.682303+00:00 | INFO | target=arousal | outer=9/42 | subject=30 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T16:30:01.682436+00:00 | INFO | target=arousal | outer=9/42 | subject=30 | complete
+2026-12-13T16:30:01.682545+00:00 | INFO | target=arousal | outer=10/42 | subject=31 | tuning_started
+2026-12-13T16:32:28.884349+00:00 | INFO | target=arousal | outer=10/42 | subject=31 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.6
+2026-12-13T16:33:14.468387+00:00 | INFO | target=arousal | outer=10/42 | subject=31 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.4
+2026-12-13T16:33:14.468504+00:00 | INFO | target=arousal | outer=10/42 | subject=31 | complete
+2026-12-13T16:33:14.468600+00:00 | INFO | target=arousal | outer=11/42 | subject=32 | tuning_started
+2026-12-13T16:36:03.354134+00:00 | INFO | target=arousal | outer=11/42 | subject=32 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:36:48.804779+00:00 | INFO | target=arousal | outer=11/42 | subject=32 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T16:36:48.804910+00:00 | INFO | target=arousal | outer=11/42 | subject=32 | complete
+2026-12-13T16:36:48.805018+00:00 | INFO | target=arousal | outer=12/42 | subject=33 | tuning_started
+2026-12-13T16:39:19.423598+00:00 | INFO | target=arousal | outer=12/42 | subject=33 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T16:39:58.632500+00:00 | INFO | target=arousal | outer=12/42 | subject=33 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.25
+2026-12-13T16:39:58.632613+00:00 | INFO | target=arousal | outer=12/42 | subject=33 | complete
+2026-12-13T16:39:58.632710+00:00 | INFO | target=arousal | outer=13/42 | subject=34 | tuning_started
+2026-12-13T16:42:44.068151+00:00 | INFO | target=arousal | outer=13/42 | subject=34 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T16:43:27.618824+00:00 | INFO | target=arousal | outer=13/42 | subject=34 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T16:43:27.618958+00:00 | INFO | target=arousal | outer=13/42 | subject=34 | complete
+2026-12-13T16:43:27.619070+00:00 | INFO | target=arousal | outer=14/42 | subject=35 | tuning_started
+2026-12-13T16:46:12.329498+00:00 | INFO | target=arousal | outer=14/42 | subject=35 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.916667
+2026-12-13T16:46:48.288347+00:00 | INFO | target=arousal | outer=14/42 | subject=35 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.833333
+2026-12-13T16:46:48.288482+00:00 | INFO | target=arousal | outer=14/42 | subject=35 | complete
+2026-12-13T16:46:48.288592+00:00 | INFO | target=arousal | outer=15/42 | subject=36 | tuning_started
+2026-12-13T16:49:17.007164+00:00 | INFO | target=arousal | outer=15/42 | subject=36 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.875
+2026-12-13T16:49:58.541059+00:00 | INFO | target=arousal | outer=15/42 | subject=36 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T16:49:58.541191+00:00 | INFO | target=arousal | outer=15/42 | subject=36 | complete
+2026-12-13T16:49:58.541300+00:00 | INFO | target=arousal | outer=16/42 | subject=37 | tuning_started
+2026-12-13T16:52:34.743294+00:00 | INFO | target=arousal | outer=16/42 | subject=37 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T16:53:08.118755+00:00 | INFO | target=arousal | outer=16/42 | subject=37 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.428571
+2026-12-13T16:53:08.118888+00:00 | INFO | target=arousal | outer=16/42 | subject=37 | complete
+2026-12-13T16:53:08.118998+00:00 | INFO | target=arousal | outer=17/42 | subject=38 | tuning_started
+2026-12-13T16:55:48.454385+00:00 | INFO | target=arousal | outer=17/42 | subject=38 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T16:56:33.571687+00:00 | INFO | target=arousal | outer=17/42 | subject=38 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.833333
+2026-12-13T16:56:33.571819+00:00 | INFO | target=arousal | outer=17/42 | subject=38 | complete
+2026-12-13T16:56:33.571928+00:00 | INFO | target=arousal | outer=18/42 | subject=39 | tuning_started
+2026-12-13T16:59:09.434158+00:00 | INFO | target=arousal | outer=18/42 | subject=39 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.428571
+2026-12-13T16:59:44.307735+00:00 | INFO | target=arousal | outer=18/42 | subject=39 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.857143
+2026-12-13T16:59:44.307869+00:00 | INFO | target=arousal | outer=18/42 | subject=39 | complete
+2026-12-13T16:59:44.307979+00:00 | INFO | target=arousal | outer=19/42 | subject=40 | tuning_started
+2026-12-13T17:02:15.461816+00:00 | INFO | target=arousal | outer=19/42 | subject=40 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T17:02:41.793689+00:00 | INFO | target=arousal | outer=19/42 | subject=40 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T17:02:41.793804+00:00 | INFO | target=arousal | outer=19/42 | subject=40 | complete
+2026-12-13T17:02:41.793898+00:00 | INFO | target=arousal | outer=20/42 | subject=41 | tuning_started
+2026-12-13T17:05:20.395857+00:00 | INFO | target=arousal | outer=20/42 | subject=41 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T17:06:05.573451+00:00 | INFO | target=arousal | outer=20/42 | subject=41 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T17:06:05.573606+00:00 | INFO | target=arousal | outer=20/42 | subject=41 | complete
+2026-12-13T17:06:05.573720+00:00 | INFO | target=arousal | outer=21/42 | subject=42 | tuning_started
+2026-12-13T17:08:57.798953+00:00 | INFO | target=arousal | outer=21/42 | subject=42 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.714286
+2026-12-13T17:09:43.332957+00:00 | INFO | target=arousal | outer=21/42 | subject=42 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.857143
+2026-12-13T17:09:43.333090+00:00 | INFO | target=arousal | outer=21/42 | subject=42 | complete
+2026-12-13T17:09:43.333199+00:00 | INFO | target=arousal | outer=22/42 | subject=43 | tuning_started
+2026-12-13T17:12:11.468445+00:00 | INFO | target=arousal | outer=22/42 | subject=43 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T17:12:47.693946+00:00 | INFO | target=arousal | outer=22/42 | subject=43 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:12:47.694081+00:00 | INFO | target=arousal | outer=22/42 | subject=43 | complete
+2026-12-13T17:12:47.694192+00:00 | INFO | target=arousal | outer=23/42 | subject=44 | tuning_started
+2026-12-13T17:15:20.321124+00:00 | INFO | target=arousal | outer=23/42 | subject=44 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:16:05.938423+00:00 | INFO | target=arousal | outer=23/42 | subject=44 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:16:05.938559+00:00 | INFO | target=arousal | outer=23/42 | subject=44 | complete
+2026-12-13T17:16:05.938669+00:00 | INFO | target=arousal | outer=24/42 | subject=45 | tuning_started
+2026-12-13T17:18:37.098934+00:00 | INFO | target=arousal | outer=24/42 | subject=45 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:19:20.757856+00:00 | INFO | target=arousal | outer=24/42 | subject=45 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T17:19:20.757989+00:00 | INFO | target=arousal | outer=24/42 | subject=45 | complete
+2026-12-13T17:19:20.758097+00:00 | INFO | target=arousal | outer=25/42 | subject=46 | tuning_started
+2026-12-13T17:22:07.260243+00:00 | INFO | target=arousal | outer=25/42 | subject=46 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:22:52.685899+00:00 | INFO | target=arousal | outer=25/42 | subject=46 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.333333
+2026-12-13T17:22:52.686032+00:00 | INFO | target=arousal | outer=25/42 | subject=46 | complete
+2026-12-13T17:22:52.686141+00:00 | INFO | target=arousal | outer=26/42 | subject=47 | tuning_started
+2026-12-13T17:25:23.179700+00:00 | INFO | target=arousal | outer=26/42 | subject=47 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.714286
+2026-12-13T17:26:08.630344+00:00 | INFO | target=arousal | outer=26/42 | subject=47 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.714286
+2026-12-13T17:26:08.630500+00:00 | INFO | target=arousal | outer=26/42 | subject=47 | complete
+2026-12-13T17:26:08.630615+00:00 | INFO | target=arousal | outer=27/42 | subject=49 | tuning_started
+2026-12-13T17:28:36.615814+00:00 | INFO | target=arousal | outer=27/42 | subject=49 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T17:29:20.399770+00:00 | INFO | target=arousal | outer=27/42 | subject=49 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T17:29:20.399909+00:00 | INFO | target=arousal | outer=27/42 | subject=49 | complete
+2026-12-13T17:29:20.400018+00:00 | INFO | target=arousal | outer=28/42 | subject=50 | tuning_started
+2026-12-13T17:32:00.118717+00:00 | INFO | target=arousal | outer=28/42 | subject=50 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:32:44.544323+00:00 | INFO | target=arousal | outer=28/42 | subject=50 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:32:44.544457+00:00 | INFO | target=arousal | outer=28/42 | subject=50 | complete
+2026-12-13T17:32:44.544565+00:00 | INFO | target=arousal | outer=29/42 | subject=51 | tuning_started
+2026-12-13T17:35:19.946573+00:00 | INFO | target=arousal | outer=29/42 | subject=51 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T17:35:50.313656+00:00 | INFO | target=arousal | outer=29/42 | subject=51 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T17:35:50.313791+00:00 | INFO | target=arousal | outer=29/42 | subject=51 | complete
+2026-12-13T17:35:50.313900+00:00 | INFO | target=arousal | outer=30/42 | subject=52 | tuning_started
+2026-12-13T17:38:21.899141+00:00 | INFO | target=arousal | outer=30/42 | subject=52 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T17:39:07.383130+00:00 | INFO | target=arousal | outer=30/42 | subject=52 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.125
+2026-12-13T17:39:07.383250+00:00 | INFO | target=arousal | outer=30/42 | subject=52 | complete
+2026-12-13T17:39:07.383349+00:00 | INFO | target=arousal | outer=31/42 | subject=53 | tuning_started
+2026-12-13T17:42:02.777305+00:00 | INFO | target=arousal | outer=31/42 | subject=53 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.333333
+2026-12-13T17:42:40.986159+00:00 | INFO | target=arousal | outer=31/42 | subject=53 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:42:40.986291+00:00 | INFO | target=arousal | outer=31/42 | subject=53 | complete
+2026-12-13T17:42:40.986415+00:00 | INFO | target=arousal | outer=32/42 | subject=54 | tuning_started
+2026-12-13T17:45:21.963488+00:00 | INFO | target=arousal | outer=32/42 | subject=54 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.1
+2026-12-13T17:46:04.530712+00:00 | INFO | target=arousal | outer=32/42 | subject=54 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.1
+2026-12-13T17:46:04.530844+00:00 | INFO | target=arousal | outer=32/42 | subject=54 | complete
+2026-12-13T17:46:04.530972+00:00 | INFO | target=arousal | outer=33/42 | subject=55 | tuning_started
+2026-12-13T17:48:35.849573+00:00 | INFO | target=arousal | outer=33/42 | subject=55 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:49:20.100205+00:00 | INFO | target=arousal | outer=33/42 | subject=55 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T17:49:20.100338+00:00 | INFO | target=arousal | outer=33/42 | subject=55 | complete
+2026-12-13T17:49:20.100447+00:00 | INFO | target=arousal | outer=34/42 | subject=56 | tuning_started
+2026-12-13T17:51:52.594041+00:00 | INFO | target=arousal | outer=34/42 | subject=56 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0
+2026-12-13T17:52:34.202990+00:00 | INFO | target=arousal | outer=34/42 | subject=56 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.428571
+2026-12-13T17:52:34.203123+00:00 | INFO | target=arousal | outer=34/42 | subject=56 | complete
+2026-12-13T17:52:34.203234+00:00 | INFO | target=arousal | outer=35/42 | subject=57 | tuning_started
+2026-12-13T17:55:20.322049+00:00 | INFO | target=arousal | outer=35/42 | subject=57 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:55:56.955902+00:00 | INFO | target=arousal | outer=35/42 | subject=57 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T17:55:56.956038+00:00 | INFO | target=arousal | outer=35/42 | subject=57 | complete
+2026-12-13T17:55:56.956148+00:00 | INFO | target=arousal | outer=36/42 | subject=58 | tuning_started
+2026-12-13T17:58:38.874882+00:00 | INFO | target=arousal | outer=36/42 | subject=58 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:59:15.492091+00:00 | INFO | target=arousal | outer=36/42 | subject=58 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T17:59:15.492207+00:00 | INFO | target=arousal | outer=36/42 | subject=58 | complete
+2026-12-13T17:59:15.492304+00:00 | INFO | target=arousal | outer=37/42 | subject=59 | tuning_started
+2026-12-13T18:01:32.952350+00:00 | INFO | target=arousal | outer=37/42 | subject=59 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T18:02:15.711292+00:00 | INFO | target=arousal | outer=37/42 | subject=59 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T18:02:15.711428+00:00 | INFO | target=arousal | outer=37/42 | subject=59 | complete
+2026-12-13T18:02:15.711537+00:00 | INFO | target=arousal | outer=38/42 | subject=60 | tuning_started
+2026-12-13T18:04:52.296909+00:00 | INFO | target=arousal | outer=38/42 | subject=60 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.583333
+2026-12-13T18:05:35.855864+00:00 | INFO | target=arousal | outer=38/42 | subject=60 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.583333
+2026-12-13T18:05:35.856013+00:00 | INFO | target=arousal | outer=38/42 | subject=60 | complete
+2026-12-13T18:05:35.856125+00:00 | INFO | target=arousal | outer=39/42 | subject=61 | tuning_started
+2026-12-13T18:08:04.574645+00:00 | INFO | target=arousal | outer=39/42 | subject=61 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.375
+2026-12-13T18:08:49.466939+00:00 | INFO | target=arousal | outer=39/42 | subject=61 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.625
+2026-12-13T18:08:49.467071+00:00 | INFO | target=arousal | outer=39/42 | subject=61 | complete
+2026-12-13T18:08:49.467182+00:00 | INFO | target=arousal | outer=40/42 | subject=62 | tuning_started
+2026-12-13T18:11:30.969293+00:00 | INFO | target=arousal | outer=40/42 | subject=62 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.142857
+2026-12-13T18:12:17.303274+00:00 | INFO | target=arousal | outer=40/42 | subject=62 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.142857
+2026-12-13T18:12:17.303411+00:00 | INFO | target=arousal | outer=40/42 | subject=62 | complete
+2026-12-13T18:12:17.303523+00:00 | INFO | target=arousal | outer=41/42 | subject=63 | tuning_started
+2026-12-13T18:14:43.063682+00:00 | INFO | target=arousal | outer=41/42 | subject=63 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=0.5
+2026-12-13T18:15:26.622655+00:00 | INFO | target=arousal | outer=41/42 | subject=63 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=0.75
+2026-12-13T18:15:26.622790+00:00 | INFO | target=arousal | outer=41/42 | subject=63 | complete
+2026-12-13T18:15:26.622899+00:00 | INFO | target=arousal | outer=42/42 | subject=64 | tuning_started
+2026-12-13T18:17:53.533067+00:00 | INFO | target=arousal | outer=42/42 | subject=64 | candidate=gcn__windowed__hvg__emognition_features_w60_o30 | model=gcn | representation=hvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T18:18:38.983710+00:00 | INFO | target=arousal | outer=42/42 | subject=64 | candidate=gcn__windowed__nvg__emognition_features_w60_o30 | model=gcn | representation=nvg | mode=windowed | outer_complete | primary_score=1
+2026-12-13T18:18:38.983842+00:00 | INFO | target=arousal | outer=42/42 | subject=64 | complete
