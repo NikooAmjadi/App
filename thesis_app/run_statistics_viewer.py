@@ -48,11 +48,15 @@ class RunStatisticsViewer(ttk.Frame):
         pages.pack(fill="both", expand=True)
         results = ttk.Frame(pages)
         pages.add(results, text="Comparison")
-        headings = ("Rank", "Model", "Representation", "Score", "Gap to best", "Dataset", "Target",
+        headings = ("Overall Rank", "Rank", "Model", "Representation", "Score", "Gap to best in group", "Gap to best", "Dataset", "Target",
                     "Graph", "Task", "Window / overlap", "Input mode", "Folds", "Preset", "Run")
         self.table = ttk.Treeview(results, columns=headings, show="headings", selectmode="browse", height=7)
-        for name, width in zip(headings, (42, 65, 103, 70, 80, 85, 67, 73, 78, 118, 91, 66, 122, 200)):
-            self.table.heading(name, text=name)
+        self.headings = headings
+        self.sort_column = "Overall Rank"
+        self.sort_descending = False
+        self.sort_values = {}
+        for name, width in zip(headings, (90, 50, 65, 103, 70, 145, 85, 85, 67, 73, 78, 118, 91, 66, 122, 200)):
+            self.table.heading(name, text=name, command=lambda column=name: self.sort_table(column))
             self.table.column(name, width=width, stretch=False, anchor="center")
         ybar = ttk.Scrollbar(results, command=self.table.yview)
         xbar = ttk.Scrollbar(results, command=self.table.xview, orient="horizontal")
@@ -109,6 +113,7 @@ class RunStatisticsViewer(ttk.Frame):
         self.current_metric = metric
         self.table.delete(*self.table.get_children())
         self.rows.clear()
+        self.sort_values.clear()
         for group in self.groups.values():
             best = group[0][1]
             rank, previous = 0, None
@@ -119,12 +124,33 @@ class RunStatisticsViewer(ttk.Frame):
                 if rank > 1 and self.mode.get() == "Best per group":
                     break
                 row = result.row
-                values = (rank, row["model"], row["representation"], display(value), display(abs(value - best)),
+                values = ("", rank, row["model"], row["representation"], display(value), display(abs(value - best)), "",
                           result.dataset, row["target"], result.graph, row["task_kind"], result.window, row["input_mode"],
                           result.coverage, result.preset,
                           result.folder.name)
                 item = self.table.insert("", "end", values=values, tags=("best",) if rank == 1 else ())
                 self.rows[item] = result
+                sortable = dict(zip(self.headings, values))
+                sortable["Score"] = value
+                sortable["Gap to best in group"] = abs(value - best)
+                sortable["Folds"] = number(row.get("outer_folds_run"))
+                self.sort_values[item] = sortable
+        # Rank the displayed scores globally in descending order, sharing ranks for ties.
+        ordered = sorted(self.sort_values, key=lambda item: self.sort_values[item]["Score"], reverse=True)
+        previous, overall_rank = None, 0
+        overall_best = self.sort_values[ordered[0]]["Score"] if ordered else None
+        for position, item in enumerate(ordered, 1):
+            score = self.sort_values[item]["Score"]
+            if score != previous:
+                overall_rank = position
+                previous = score
+            gap = overall_best - score
+            self.sort_values[item]["Overall Rank"] = overall_rank
+            self.sort_values[item]["Gap to best"] = gap
+            self.table.set(item, "Overall Rank", overall_rank)
+            self.table.set(item, "Gap to best", display(gap))
+        if self.sort_column is not None:
+            self.sort_table(self.sort_column, toggle=False)
         missing = len(visible) - sum(map(len, self.groups.values()))
         message = f"{len(self.rows):,} results · {len(self.groups):,} comparison groups"
         if missing:
@@ -136,6 +162,24 @@ class RunStatisticsViewer(ttk.Frame):
         if items:
             self.table.selection_set(items[0])
         self.show_selection()
+
+    def sort_table(self, column, *, toggle=True):
+        if toggle:
+            self.sort_descending = not self.sort_descending if column == self.sort_column else False
+        self.sort_column = column
+        items = self.table.get_children()
+
+        def sort_key(item):
+            value = self.sort_values[item].get(column)
+            return value.casefold() if isinstance(value, str) else value
+
+        present = [item for item in items if sort_key(item) is not None]
+        missing = [item for item in items if sort_key(item) is None]
+        for index, item in enumerate(sorted(present, key=sort_key, reverse=self.sort_descending) + missing):
+            self.table.move(item, "", index)
+        for heading in self.headings:
+            marker = (" ▼" if self.sort_descending else " ▲") if heading == column else ""
+            self.table.heading(heading, text=heading + marker)
 
     def show_selection(self, _event=None):
         selection = self.table.selection()
